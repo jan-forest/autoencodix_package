@@ -785,7 +785,7 @@ class XModalVisualizer(BaseVisualizer):
             xlim=(xmin.iloc[0], xmax.iloc[0]),
             # Narrow distributions can have very large density peaks. Sharing
             # their y-axis flattens unrelated latent dimensions/modalities.
-            sharey=False,
+            # sharey=False,
             palette=cat_pal,
         )
 

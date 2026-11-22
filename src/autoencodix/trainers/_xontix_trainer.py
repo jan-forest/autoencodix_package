@@ -21,7 +21,7 @@ from autoencodix.data._multimodal_dataset import (
 )
 from autoencodix.modeling._classifier import Classifier
 from autoencodix.modeling._imagevae_architecture import ImageVAEArchitecture
-from autoencodix.modeling._ontix_architecture import OntixArchitecture
+from autoencodix.modeling._xontix_architecture import OntixArchitecture
 from autoencodix.trainers._ontix_trainer import OntixTrainer
 from autoencodix.utils._losses import VarixLoss
 from autoencodix.utils._model_output import ModelOutput
@@ -173,23 +173,44 @@ class XModalTrainer(BaseTrainer):
         if not hasattr(model, "masks") or not hasattr(model, "_decoder"):
             return
 
-        if hasattr(model, "_positive_dec"):
+        if hasattr(model, "_positive_dec") and self._config.allow_negative_decoder_weights == False:
             model._decoder.apply(model._positive_dec)
 
+        #with torch.no_grad():
+        #    if len(model.masks) != len(model._decoder):
+        #        raise ValueError(
+        #            f"Number of masks ({len(model.masks)}) does not match "
+        #            f"number of decoder layers ({len(model._decoder)})."
+        #        )
+
+        #    for i, mask in enumerate(model.masks):
+        #        layer = model._decoder[i]
+        #        mask = mask.to(
+        #            device=layer.weight.device,
+        #            dtype=layer.weight.dtype,
+        #        )
+        #        layer.weight.mul_(mask)
+
+        linear_layers = [
+            layer for layer in model._decoder
+            if isinstance(layer, torch.nn.Linear)
+        ]
+
         with torch.no_grad():
-            if len(model.masks) != len(model._decoder):
+            if len(model.masks) != len(linear_layers):
                 raise ValueError(
                     f"Number of masks ({len(model.masks)}) does not match "
-                    f"number of decoder layers ({len(model._decoder)})."
+                    f"number of linear decoder layers ({len(linear_layers)})."
                 )
 
-            for i, mask in enumerate(model.masks):
-                layer = model._decoder[i]
-                mask = mask.to(
-                    device=layer.weight.device,
-                    dtype=layer.weight.dtype,
-                )
-                layer.weight.mul_(mask)
+            if self._config.deactivate_xontix_masking == False:
+                for layer, mask in zip(linear_layers, model.masks):
+                    mask = mask.to(
+                        device=layer.weight.device,
+                        dtype=layer.weight.dtype,
+                    )
+                    layer.weight.mul_(mask)
+
 
     def _init_model_architecture(self, ontologies: Optional[Tuple] = None):
         """Override parent's model init - we don't use a single model, needs to be there because is abstract in parent."""
@@ -516,6 +537,10 @@ class XModalTrainer(BaseTrainer):
             0  # because of unpaired training we need to sum the samples instead of using len(dataset)
         )
 
+        self._grad_clip_warning_sent = (
+            False  # Reset the warning flag at the start of each epoch
+        )
+
         for batch in self._trainloader:
             with self._fabric.autocast():
                 # --- Stage 1: forward for each data modality ---
@@ -545,6 +570,30 @@ class XModalTrainer(BaseTrainer):
                 )
             self._fabric.backward(batch_loss)
             for _, dynamics in self._modality_dynamics.items():
+                # Gradient clipping if specified in the config
+                if self._config.grad_clip_max_norm is not None:
+                    total_norm = torch.nn.utils.clip_grad_norm_(
+                        dynamics["model"].parameters(), self._config.grad_clip_max_norm
+                    )
+                    # Scale total_norm to input feature size if loss reduction is set to "sum"
+                    if self._config.loss_reduction == "sum":
+                        # check if self.n_features is multi-dimensional tensor, if so take the product of its dimensions
+                        if isinstance(dynamics["model"].input_dim, (tuple, list)):
+                            n_features = np.prod(dynamics["model"].input_dim)
+                        else:
+                            n_features = dynamics["model"].input_dim
+
+                        total_norm /= n_features
+                    # Give warning about gradient clipping if it is applied (warn only once)
+                    if (
+                        not self._grad_clip_warning_sent
+                        and total_norm > self._config.grad_clip_max_norm
+                    ):
+                        warnings.warn(
+                            f"Gradient clipping was first applied in epoch {self._cur_epoch}. Total norm of gradients (adjusted for number of features): {total_norm:.4f} exceeded max norm of {self._config.grad_clip_max_norm}."
+                        )
+                    self._grad_clip_warning_sent = True                
+                # Perform optimizer step for each modality
                 dynamics["optim"].step()
                 self._apply_ontix_constraints(dynamics["model"])
 

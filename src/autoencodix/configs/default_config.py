@@ -251,6 +251,17 @@ class DefaultConfig(BaseModel, SchemaPrinterMixin):
     save_memory: bool = Field(
         default=False, description="If set to True we don't store TrainingDynamics"
     )
+
+    allow_negative_decoder_weights: bool = Field(
+        default=False,
+        description="Allows negative weights and ReLu in the decoder of xontix.",
+    )
+
+    deactivate_xontix_masking: bool = Field(
+        default=False,
+        description="Deactivates weight masking in the xontix decoder",
+    )
+
     learning_rate: float = Field(
         default=0.001, gt=0, description="Learning rate for optimization"
     )
@@ -339,6 +350,12 @@ class DefaultConfig(BaseModel, SchemaPrinterMixin):
         default=0,
         ge=0,
         description="Number of pretraining epochs, can be overwritten in DataInfo to have different number of pretraining epochs for each data modality",
+    )
+
+    grad_clip_max_norm: Optional[float] = Field(
+        default=5,
+        ge=0.0,
+        description="Maximum norm for gradient clipping (see torch.nn.utils.clip_grad_norm_). Set None, to disable gradient clipping.",
     )
 
     # Hardware configuration --------------------------------------------------

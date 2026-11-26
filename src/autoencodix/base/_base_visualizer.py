@@ -69,7 +69,7 @@ class BaseVisualizer(abc.ABC):
                 )
             else:
                 fig = self.plots["loss_absolute"]
-                show_figure(fig)
+                # show_figure(fig)
                 plt.show()
         if plot_type == "relative":
             if "loss_relative" not in self.plots.keys():

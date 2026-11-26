@@ -326,7 +326,7 @@ class XModalVisualizer(BaseVisualizer):
                     )
 
                     fig = self.plots["Ridgeline"][epoch][split][p].figure
-                    show_figure(fig)
+                    # show_figure(fig)
                     plt.show()
 
     def show_weights(self) -> None:
@@ -715,9 +715,6 @@ class XModalVisualizer(BaseVisualizer):
             lat_space: DataFrame containing the latent space intensities for samples (rows) and latent dimensions (columns)
             labels: List of labels for each sample. If None, all samples are considered as one group.
             param: Clinical parameter to create groupings and coloring of ridges. Must be a column name (str) of clin_data
-        Notes:
-            Panels share the latent-intensity x-axis, but scale density heights independently. Absolute density heights are comparable only within
-            a panel, not across latent dimensions or modalities.
         Returns:
             g (sns.FacetGrid): FacetGrid object containing the ridge line plot
         """

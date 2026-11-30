@@ -358,8 +358,11 @@ Yes. Anything you can load into a `pandas.DataFrame`, `AnnData` or `MuData`, or 
 </details>
 
 ## Citation
+:warning: We have new preprint related to the Python package version of AUTOENCODIX: 
 
-If you use AUTOENCODIX in your research, please cite our publication in *Nature Computational Science*. A paper describing the Python package is in preparation.
+> Joas, M. J., Müller, K., Diem, A., Thale-Bombien, L., Bäuchl, C., Klein, A. & Ewald, J. AUTOENCODIX: powering a hub for biological representation learning models. *bioRxiv* (2026). [doi:10.64898/2026.11.26.769509](https://doi.org/10.64898/2026.11.26.769509)
+
+If you use AUTOENCODIX in your research, please cite our publication in *Nature Computational Science*.
 
 > Joas, M. J., Jurenaite, N., Praščević, D., Scherf, N. & Ewald, J. AUTOENCODIX: a generalized and versatile framework to train and evaluate autoencoders for biological representation learning and beyond. *Nat. Comput. Sci.* (2025). [doi:10.1038/s43588-025-00916-4](https://doi.org/10.1038/s43588-025-00916-4)
 

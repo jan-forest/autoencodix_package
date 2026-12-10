@@ -48,6 +48,7 @@ class XModalPreprocessor(GeneralPreprocessor):
         self.dataset_dicts = self._general_preprocess(
             raw_user_data=raw_user_data, predict_new_data=predict_new_data
         )
+        #print(self.dataset_dicts)
         datasets = {}
         for split in ["train", "test", "valid"]:
             cur_split = self.dataset_dicts.get(split)
@@ -55,6 +56,8 @@ class XModalPreprocessor(GeneralPreprocessor):
                 print(f"split is None: {split}")
                 continue
             cur_data = cur_split.get("data")
+            if cur_data is None:
+                continue
             if not isinstance(cur_data, DataPackage):
                 raise TypeError(
                     f"expected type of cur_data to be DataPackage, got {type(cur_data)}"
@@ -69,7 +72,7 @@ class XModalPreprocessor(GeneralPreprocessor):
             print(f"key: {k}, type: {type(v)}")
 
         return DatasetContainer(
-            train=datasets["train"], test=datasets["test"], valid=datasets["valid"]
+            train=datasets.get("train"), test=datasets.get("test"), valid=datasets.get("valid")
         )
 
     def format_reconstruction(self, reconstruction, result=None):

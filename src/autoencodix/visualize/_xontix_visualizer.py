@@ -117,6 +117,15 @@ class XModalVisualizer(BaseVisualizer):
         epoch: Optional[Union[int, None]] = None,
         split: str = "all",
     ) -> None:
+        datasets = result.datasets
+
+        ## Overwrite original datasets with new_datasets if available after predict with other data
+        if datasets is None:
+            datasets = DatasetContainer()
+
+        if bool(result.new_datasets.test):
+            datasets.test = result.new_datasets.test
+        
         plt.ioff()
         if plot_type == "Coverage-Correlation":
             print("TODO: Implement Coverage-Correlation plot for X-Modalix")
@@ -167,7 +176,7 @@ class XModalVisualizer(BaseVisualizer):
             else:
                 split_list = [split]
             for s in split_list:
-                split_ds = getattr(result.datasets, s, None)
+                split_ds = getattr(datasets, s, None)
                 if split_ds is not None:
                     for key, ds in split_ds.datasets.items():
                         if s == "test":

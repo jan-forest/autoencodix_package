@@ -290,7 +290,7 @@ class XModalVisualizer(BaseVisualizer):
                     )
 
                     fig = self.plots["Ridgeline"][epoch][split][p].figure
-                    show_figure(fig)
+                    # show_figure(fig)
                     plt.show()
 
     def show_weights(self) -> None:

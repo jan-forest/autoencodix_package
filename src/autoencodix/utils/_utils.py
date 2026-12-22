@@ -4,7 +4,7 @@ Use of OOP would be overkill for the simple functions in this module.
 """
 
 from pathlib import Path
-import zipfile
+# import zipfile
 import inspect
 import os
 from collections import defaultdict
@@ -13,6 +13,7 @@ from functools import wraps
 from typing import Any, Callable, Dict, List, Optional, no_type_check
 from autoencodix.data._datasetcontainer import DatasetContainer
 from autoencodix.utils._result import Result
+from autoencodix.modeling._xontix_architecture import OntixArchitecture
 
 import dill as pickle  # type: ignore
 import torch
@@ -318,17 +319,18 @@ class Saver:
 
         self._save_pipeline_object(self.pipeline)
 
-        with zipfile.ZipFile(
-            os.path.join(self.folder, f"{self.file_stem}.zip"), "w"
-        ) as archive:
-            archive.write(self.file_path)
-            archive.write(self.preprocessor_path)
-            for model_state_path in self.model_state_paths:
-                archive.write(model_state_path)
-        os.remove(self.file_path)
-        os.remove(self.preprocessor_path)
-        for model_state_path in self.model_state_paths:
-            os.remove(model_state_path)
+        ## REMOVING Zip functionality as it causes issues with filesystems
+        # with zipfile.ZipFile(
+        #     os.path.join(self.folder, f"{self.file_stem}.zip"), "w"
+        # ) as archive:
+        #     archive.write(self.file_path)
+        #     archive.write(self.preprocessor_path)
+        #     for model_state_path in self.model_state_paths:
+        #         archive.write(model_state_path)
+        # os.remove(self.file_path)
+        # os.remove(self.preprocessor_path)
+        # for model_state_path in self.model_state_paths:
+        #     os.remove(model_state_path)
 
     def _save_pipeline_object(self, pipeline: "BasePipeline"):
         try:
@@ -397,6 +399,11 @@ class Saver:
                     for model_name, model in obj.model.items():
                         if hasattr(model, "module"):
                             model = model.module
+                        #if isinstance(model, OntixArchitecture):
+                        #    model.init_args["ontologies"] = self.pipeline.ontologies
+                        #    model.init_args["feature_order"] = (
+                        #        self.pipeline._trainer._get_feature_order()
+                        #    )
                         empty_models[model_name] = type(model)(**model.init_args)
                 elif isinstance(obj.model, torch.nn.Module):
                     obj.model.init_args["ontologies"] = self.pipeline.ontologies
@@ -447,10 +454,11 @@ class Loader:
         Returns:
             The loaded BasePipeline object, or None on error.
         """
-        with zipfile.ZipFile(
-            os.path.join(self.folder, f"{self.file_stem}.zip"), "r"
-        ) as archive:
-            archive.extractall()
+        ## REMOVING Zip functionality since it causes issues with filesystems
+        #with zipfile.ZipFile(
+        #    os.path.join(self.folder, f"{self.file_stem}.zip"), "r"
+        #) as archive:
+        #    archive.extractall()
 
         loaded_obj = self._load_pipeline_object()
         if loaded_obj is None:

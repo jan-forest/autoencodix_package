@@ -1,0 +1,5711 @@
+[
+  {
+    "block": "6.1",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {},
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p61_varix_s1-1d176acb",
+    "metrics": {
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8638888888888889,
+          "balanced_accuracy": 0.4483956312074676,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "latent_kind": "standard",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.14261288156128474,
+        "silhouette_cell_type": -0.18408910930156708,
+        "silhouette_is_diseased": 0.01555177103728056
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.8243055555555555,
+          "balanced_accuracy": 0.8251820758578611,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6798611111111111,
+          "balanced_accuracy": 0.6811375165033702,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.8541666666666666,
+          "balanced_accuracy": 0.8543187766910044,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5229924684611683,
+        "mse": 0.60599624977282
+      }
+    },
+    "pipeline": "varix",
+    "run_id": "6.1_varix_seed1",
+    "seed": 1
+  },
+  {
+    "block": "6.1",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {},
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p61_varix_s2-9a53bd03",
+    "metrics": {
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8694444444444445,
+          "balanced_accuracy": 0.44755149869554844,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "latent_kind": "standard",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.13852648382028054,
+        "silhouette_cell_type": -0.1809239685535431,
+        "silhouette_is_diseased": 0.012929219752550125
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.8138888888888889,
+          "balanced_accuracy": 0.814312368434762,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6645833333333333,
+          "balanced_accuracy": 0.6674347721952236,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.85,
+          "balanced_accuracy": 0.8513399143154802,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5220960443607976,
+        "mse": 0.6125021366940714
+      }
+    },
+    "pipeline": "varix",
+    "run_id": "6.1_varix_seed2",
+    "seed": 2
+  },
+  {
+    "block": "6.1",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {},
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p61_varix_s3-dd0fba39",
+    "metrics": {
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8666666666666667,
+          "balanced_accuracy": 0.4997886963720141,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "latent_kind": "standard",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.1299621315758875,
+        "silhouette_cell_type": -0.1872512251138687,
+        "silhouette_is_diseased": 0.017022736370563507
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.8159722222222222,
+          "balanced_accuracy": 0.815400111141984,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6805555555555556,
+          "balanced_accuracy": 0.6806320999847608,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.8569444444444444,
+          "balanced_accuracy": 0.8572964530485977,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5228773621030308,
+        "mse": 0.6079762055896111
+      }
+    },
+    "pipeline": "varix",
+    "run_id": "6.1_varix_seed3",
+    "seed": 3
+  },
+  {
+    "block": "6.1",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {},
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p61_varix_s4-bbfab794",
+    "metrics": {
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8652777777777778,
+          "balanced_accuracy": 0.48888285981621676,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "latent_kind": "standard",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.12945080236799453,
+        "silhouette_cell_type": -0.17440193891525269,
+        "silhouette_is_diseased": 0.01401525642722845
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.8569444444444444,
+          "balanced_accuracy": 0.8564850908136564,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6708333333333333,
+          "balanced_accuracy": 0.6705671973471762,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.8645833333333334,
+          "balanced_accuracy": 0.8635920469253221,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5232174939126832,
+        "mse": 0.6087557540853369
+      }
+    },
+    "pipeline": "varix",
+    "run_id": "6.1_varix_seed4",
+    "seed": 4
+  },
+  {
+    "block": "6.1",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {},
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p61_varix_s5-ccfa6a37",
+    "metrics": {
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.86875,
+          "balanced_accuracy": 0.5062533716138732,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "latent_kind": "standard",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.12828445661784682,
+        "silhouette_cell_type": -0.18063952028751373,
+        "silhouette_is_diseased": 0.01969536766409874
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.8458333333333333,
+          "balanced_accuracy": 0.845952035556653,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6923611111111111,
+          "balanced_accuracy": 0.6924917677968946,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.86875,
+          "balanced_accuracy": 0.8689111469515837,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5314927226397025,
+        "mse": 0.636582253712109
+      }
+    },
+    "pipeline": "varix",
+    "run_id": "6.1_varix_seed5",
+    "seed": 5
+  },
+  {
+    "block": "6.1",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "class_param": "is_diseased",
+        "delta_class_cohesion": 70.0,
+        "gamma_class_separation": 20.0
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p61_supervisix_s1-8b2088ae",
+    "metrics": {
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8555555555555555,
+          "balanced_accuracy": 0.42685717412737334,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "latent_kind": "standard",
+      "latent_structure": {
+        "dead_dimension_share": 0.0625,
+        "mean_abs_offdiag_correlation": 0.07569111802018157,
+        "silhouette_cell_type": -0.18460363149642944,
+        "silhouette_is_diseased": 0.03390863910317421
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.8416666666666667,
+          "balanced_accuracy": 0.8428779956595278,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7486111111111111,
+          "balanced_accuracy": 0.7502605795288722,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.8465277777777778,
+          "balanced_accuracy": 0.8467534554805528,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5276969429347682,
+        "mse": 0.6132522723471652
+      }
+    },
+    "pipeline": "supervisix",
+    "run_id": "6.1_supervisix_seed1",
+    "seed": 1
+  },
+  {
+    "block": "6.1",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "class_param": "is_diseased",
+        "delta_class_cohesion": 70.0,
+        "gamma_class_separation": 20.0
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p61_supervisix_s2-2f7b8f6d",
+    "metrics": {
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8604166666666667,
+          "balanced_accuracy": 0.4235941841855105,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "latent_kind": "standard",
+      "latent_structure": {
+        "dead_dimension_share": 0.125,
+        "mean_abs_offdiag_correlation": 0.07612087125409506,
+        "silhouette_cell_type": -0.18502576649188995,
+        "silhouette_is_diseased": 0.027729932218790054
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.8069444444444445,
+          "balanced_accuracy": 0.8073663027056855,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7152777777777778,
+          "balanced_accuracy": 0.7167641446021432,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.85625,
+          "balanced_accuracy": 0.8567246193365575,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5266466756924391,
+        "mse": 0.61976455649087
+      }
+    },
+    "pipeline": "supervisix",
+    "run_id": "6.1_supervisix_seed2",
+    "seed": 2
+  },
+  {
+    "block": "6.1",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "class_param": "is_diseased",
+        "delta_class_cohesion": 70.0,
+        "gamma_class_separation": 20.0
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p61_supervisix_s3-6fb54947",
+    "metrics": {
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8763888888888889,
+          "balanced_accuracy": 0.5285226751022608,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "latent_kind": "standard",
+      "latent_structure": {
+        "dead_dimension_share": 0.0625,
+        "mean_abs_offdiag_correlation": 0.08023636410777737,
+        "silhouette_cell_type": -0.1858614981174469,
+        "silhouette_is_diseased": 0.028325112536549568
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.8076388888888889,
+          "balanced_accuracy": 0.8067171436510141,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7402777777777778,
+          "balanced_accuracy": 0.7403351472514414,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.8583333333333333,
+          "balanced_accuracy": 0.8588626136110724,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5255757826493557,
+        "mse": 0.6137790736907408
+      }
+    },
+    "pipeline": "supervisix",
+    "run_id": "6.1_supervisix_seed3",
+    "seed": 3
+  },
+  {
+    "block": "6.3",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "n_parameters": 2136782
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "eq_varix_s1-b79c9a2e",
+    "metrics": {
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8638888888888889,
+          "balanced_accuracy": 0.4483956312074676,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "latent_kind": "standard",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.14261288156128474,
+        "silhouette_cell_type": -0.18408910930156708,
+        "silhouette_is_diseased": 0.01555177103728056
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.8243055555555555,
+          "balanced_accuracy": 0.8251820758578611,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6798611111111111,
+          "balanced_accuracy": 0.6811375165033702,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.8541666666666666,
+          "balanced_accuracy": 0.8543187766910044,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5229924684611683,
+        "mse": 0.60599624977282
+      }
+    },
+    "pipeline": "varix",
+    "run_id": "6.3_varix_seed1",
+    "seed": 1
+  },
+  {
+    "block": "6.3",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "n_parameters": 2136782
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "eq_varix_s2-265c4ceb",
+    "metrics": {
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8694444444444445,
+          "balanced_accuracy": 0.44755149869554844,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "latent_kind": "standard",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.13852648382028054,
+        "silhouette_cell_type": -0.1809239685535431,
+        "silhouette_is_diseased": 0.012929219752550125
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.8138888888888889,
+          "balanced_accuracy": 0.814312368434762,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6645833333333333,
+          "balanced_accuracy": 0.6674347721952236,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.85,
+          "balanced_accuracy": 0.8513399143154802,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5220960443607976,
+        "mse": 0.6125021366940714
+      }
+    },
+    "pipeline": "varix",
+    "run_id": "6.3_varix_seed2",
+    "seed": 2
+  },
+  {
+    "block": "6.3",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "n_parameters": 2136782
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "eq_varix_s3-8b9af57a",
+    "metrics": {
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8666666666666667,
+          "balanced_accuracy": 0.4997886963720141,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "latent_kind": "standard",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.1299621315758875,
+        "silhouette_cell_type": -0.1872512251138687,
+        "silhouette_is_diseased": 0.017022736370563507
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.8159722222222222,
+          "balanced_accuracy": 0.815400111141984,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6805555555555556,
+          "balanced_accuracy": 0.6806320999847608,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.8569444444444444,
+          "balanced_accuracy": 0.8572964530485977,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5228773621030308,
+        "mse": 0.6079762055896111
+      }
+    },
+    "pipeline": "varix",
+    "run_id": "6.3_varix_seed3",
+    "seed": 3
+  },
+  {
+    "block": "6.3",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "n_parameters": 2136782
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "eq_varix_s4-c5b584f8",
+    "metrics": {
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8652777777777778,
+          "balanced_accuracy": 0.48888285981621676,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "latent_kind": "standard",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.12945080236799453,
+        "silhouette_cell_type": -0.17440193891525269,
+        "silhouette_is_diseased": 0.01401525642722845
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.8569444444444444,
+          "balanced_accuracy": 0.8564850908136564,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6708333333333333,
+          "balanced_accuracy": 0.6705671973471762,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.8645833333333334,
+          "balanced_accuracy": 0.8635920469253221,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5232174939126832,
+        "mse": 0.6087557540853369
+      }
+    },
+    "pipeline": "varix",
+    "run_id": "6.3_varix_seed4",
+    "seed": 4
+  },
+  {
+    "block": "6.3",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "n_parameters": 2136782
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "eq_varix_s5-f4b31f6c",
+    "metrics": {
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.86875,
+          "balanced_accuracy": 0.5062533716138732,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "latent_kind": "standard",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.12828445661784682,
+        "silhouette_cell_type": -0.18063952028751373,
+        "silhouette_is_diseased": 0.01969536766409874
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.8458333333333333,
+          "balanced_accuracy": 0.845952035556653,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6923611111111111,
+          "balanced_accuracy": 0.6924917677968946,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.86875,
+          "balanced_accuracy": 0.8689111469515837,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5314927226397025,
+        "mse": 0.636582253712109
+      }
+    },
+    "pipeline": "varix",
+    "run_id": "6.3_varix_seed5",
+    "seed": 5
+  },
+  {
+    "block": "6.3",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "is_degenerate": true,
+        "lambda_adv_cov": 0.0,
+        "lambda_adv_pert": 0.0,
+        "n_parameters": 2136782,
+        "use_covariate_embeddings": false,
+        "use_perturbation_embedding": false
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "eq_pertubix_degenerate_s1-09d4864a",
+    "metrics": {
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8638888888888889,
+          "balanced_accuracy": 0.4483956312074676,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "latent_kind": "standard",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.14261288156128474,
+        "silhouette_cell_type": -0.18408910930156708,
+        "silhouette_is_diseased": 0.01555177103728056
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.8243055555555555,
+          "balanced_accuracy": 0.8251820758578611,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6798611111111111,
+          "balanced_accuracy": 0.6811375165033702,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.8541666666666666,
+          "balanced_accuracy": 0.8543187766910044,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5229924684611683,
+        "mse": 0.60599624977282
+      }
+    },
+    "pipeline": "pertubix_degenerate",
+    "run_id": "6.3_pertubix_degenerate_seed1",
+    "seed": 1
+  },
+  {
+    "block": "6.3",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "is_degenerate": true,
+        "lambda_adv_cov": 0.0,
+        "lambda_adv_pert": 0.0,
+        "n_parameters": 2136782,
+        "use_covariate_embeddings": false,
+        "use_perturbation_embedding": false
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "eq_pertubix_degenerate_s2-aef4516d",
+    "metrics": {
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8694444444444445,
+          "balanced_accuracy": 0.44755149869554844,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "latent_kind": "standard",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.13852648382028054,
+        "silhouette_cell_type": -0.1809239685535431,
+        "silhouette_is_diseased": 0.012929219752550125
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.8138888888888889,
+          "balanced_accuracy": 0.814312368434762,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6645833333333333,
+          "balanced_accuracy": 0.6674347721952236,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.85,
+          "balanced_accuracy": 0.8513399143154802,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5220960443607976,
+        "mse": 0.6125021366940714
+      }
+    },
+    "pipeline": "pertubix_degenerate",
+    "run_id": "6.3_pertubix_degenerate_seed2",
+    "seed": 2
+  },
+  {
+    "block": "6.3",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "is_degenerate": true,
+        "lambda_adv_cov": 0.0,
+        "lambda_adv_pert": 0.0,
+        "n_parameters": 2136782,
+        "use_covariate_embeddings": false,
+        "use_perturbation_embedding": false
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "eq_pertubix_degenerate_s3-8920f5ad",
+    "metrics": {
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8666666666666667,
+          "balanced_accuracy": 0.4997886963720141,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "latent_kind": "standard",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.1299621315758875,
+        "silhouette_cell_type": -0.1872512251138687,
+        "silhouette_is_diseased": 0.017022736370563507
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.8159722222222222,
+          "balanced_accuracy": 0.815400111141984,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6805555555555556,
+          "balanced_accuracy": 0.6806320999847608,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.8569444444444444,
+          "balanced_accuracy": 0.8572964530485977,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5228773621030308,
+        "mse": 0.6079762055896111
+      }
+    },
+    "pipeline": "pertubix_degenerate",
+    "run_id": "6.3_pertubix_degenerate_seed3",
+    "seed": 3
+  },
+  {
+    "block": "6.3",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "is_degenerate": true,
+        "lambda_adv_cov": 0.0,
+        "lambda_adv_pert": 0.0,
+        "n_parameters": 2136782,
+        "use_covariate_embeddings": false,
+        "use_perturbation_embedding": false
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "eq_pertubix_degenerate_s4-1ef881be",
+    "metrics": {
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8652777777777778,
+          "balanced_accuracy": 0.48888285981621676,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "latent_kind": "standard",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.12945080236799453,
+        "silhouette_cell_type": -0.17440193891525269,
+        "silhouette_is_diseased": 0.01401525642722845
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.8569444444444444,
+          "balanced_accuracy": 0.8564850908136564,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6708333333333333,
+          "balanced_accuracy": 0.6705671973471762,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.8645833333333334,
+          "balanced_accuracy": 0.8635920469253221,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5232174939126832,
+        "mse": 0.6087557540853369
+      }
+    },
+    "pipeline": "pertubix_degenerate",
+    "run_id": "6.3_pertubix_degenerate_seed4",
+    "seed": 4
+  },
+  {
+    "block": "6.3",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "is_degenerate": true,
+        "lambda_adv_cov": 0.0,
+        "lambda_adv_pert": 0.0,
+        "n_parameters": 2136782,
+        "use_covariate_embeddings": false,
+        "use_perturbation_embedding": false
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "eq_pertubix_degenerate_s5-5580f453",
+    "metrics": {
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.86875,
+          "balanced_accuracy": 0.5062533716138732,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "latent_kind": "standard",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.12828445661784682,
+        "silhouette_cell_type": -0.18063952028751373,
+        "silhouette_is_diseased": 0.01969536766409874
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.8458333333333333,
+          "balanced_accuracy": 0.845952035556653,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6923611111111111,
+          "balanced_accuracy": 0.6924917677968946,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.86875,
+          "balanced_accuracy": 0.8689111469515837,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5314927226397025,
+        "mse": 0.636582253712109
+      }
+    },
+    "pipeline": "pertubix_degenerate",
+    "run_id": "6.3_pertubix_degenerate_seed5",
+    "seed": 5
+  },
+  {
+    "block": "6.3",
+    "config": {
+      "n_paired_seeds": 5,
+      "pre_registered_mean_margin": 0.5,
+      "pre_registered_paired_margin": 2.0
+    },
+    "job_id": "eq_summary-6f2df5f5",
+    "metrics": {
+      "tier3": [
+        {
+          "effect_size_in_units_of_s": 0.0,
+          "mean_gap": 0.0,
+          "mean_margin": 0.006321554919313652,
+          "mean_within_margin": true,
+          "metric": "test_mse",
+          "paired_differences": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "paired_margin": 0.02528621967725461,
+          "paired_within_margin": true,
+          "pertubix_degenerate_mean": 0.6143625199707896,
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "varix_mean": 0.6143625199707896,
+          "varix_spread_s": 0.012643109838627304
+        },
+        {
+          "effect_size_in_units_of_s": 0.0,
+          "mean_gap": 0.0,
+          "mean_margin": 0.004953719144181152,
+          "mean_within_margin": true,
+          "metric": "leakage_is_diseased",
+          "paired_differences": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "paired_margin": 0.019814876576724608,
+          "paired_within_margin": true,
+          "pertubix_degenerate_mean": 0.6784526707654851,
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "varix_mean": 0.6784526707654851,
+          "varix_spread_s": 0.009907438288362304
+        },
+        {
+          "effect_size_in_units_of_s": 0.0,
+          "mean_gap": 0.0,
+          "mean_margin": 0.003559920563604332,
+          "mean_within_margin": true,
+          "metric": "leakage_tissue_general",
+          "paired_differences": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "paired_margin": 0.014239682254417328,
+          "paired_within_margin": true,
+          "pertubix_degenerate_mean": 0.8590916675863977,
+          "seeds": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "varix_mean": 0.8590916675863977,
+          "varix_spread_s": 0.007119841127208664
+        }
+      ],
+      "tier3_passed": true
+    },
+    "pipeline": "pertubix_degenerate_vs_varix",
+    "run_id": "6.3_tier3_summary",
+    "seed": -1
+  },
+  {
+    "block": "6.1",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "adv_gradient_penalty": 3.0,
+        "covariate_levels": {
+          "assay": [
+            "10x 3' v2",
+            "10x 3' v3"
+          ],
+          "tissue_general": [
+            "brain",
+            "colon",
+            "lung"
+          ]
+        },
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 0.0,
+        "perturbation_levels": [
+          "normal",
+          "diseased"
+        ]
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p61_pertubix_s1r-fa429983",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.0368989072740078,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.0988683700561523,
+        "pert_embedding_norm": 1.959701418876648
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8645833333333334,
+          "balanced_accuracy": 0.461142615153511,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8486111111111111,
+          "balanced_accuracy": 0.38542542460873436,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.13787468793467864,
+        "silhouette_cell_type": -0.16636551916599274,
+        "silhouette_is_diseased": 0.02402978017926216
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.1322582301264519,
+        "silhouette_cell_type": -0.1955709308385849,
+        "silhouette_is_diseased": 0.011154010891914368
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9569444444444445,
+          "balanced_accuracy": 0.9568192525428834,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7763888888888889,
+          "balanced_accuracy": 0.7764227642276422,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9743055555555555,
+          "balanced_accuracy": 0.9742790558846489,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.6722222222222223,
+          "balanced_accuracy": 0.6730628132747396,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6548611111111111,
+          "balanced_accuracy": 0.6547668681815023,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.6763888888888889,
+          "balanced_accuracy": 0.676080268172843,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9569444444444445,
+          "balanced_accuracy": 0.9568192525428834,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7763888888888889,
+          "balanced_accuracy": 0.7764227642276422,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9743055555555555,
+          "balanced_accuracy": 0.9742790558846489,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.523556553358907,
+        "mse": 0.6069769988655691
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.1_pertubix_seed1",
+    "seed": 1
+  },
+  {
+    "block": "6.1",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "adv_gradient_penalty": 3.0,
+        "covariate_levels": {
+          "assay": [
+            "10x 3' v2",
+            "10x 3' v3"
+          ],
+          "tissue_general": [
+            "brain",
+            "colon",
+            "lung"
+          ]
+        },
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 0.0,
+        "perturbation_levels": [
+          "normal",
+          "diseased"
+        ]
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p61_pertubix_s2r-0c77b81c",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.035978998988866806,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.2325057983398438,
+        "pert_embedding_norm": 2.0037834644317627
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8756944444444444,
+          "balanced_accuracy": 0.45467579486843107,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8555555555555555,
+          "balanced_accuracy": 0.40185437736551677,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.13364261026157362,
+        "silhouette_cell_type": -0.16216203570365906,
+        "silhouette_is_diseased": 0.02389162965118885
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.12367570565511475,
+        "silhouette_cell_type": -0.19745750725269318,
+        "silhouette_is_diseased": 0.011843966320157051
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9756944444444444,
+          "balanced_accuracy": 0.9756357097239132,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7798611111111111,
+          "balanced_accuracy": 0.7806533983357928,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9659722222222222,
+          "balanced_accuracy": 0.9658646115113813,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.675,
+          "balanced_accuracy": 0.6750939165970453,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6513888888888889,
+          "balanced_accuracy": 0.6527416152235554,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.6791666666666667,
+          "balanced_accuracy": 0.679612935362647,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9756944444444444,
+          "balanced_accuracy": 0.9756357097239132,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7798611111111111,
+          "balanced_accuracy": 0.7806533983357928,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9659722222222222,
+          "balanced_accuracy": 0.9658646115113813,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5232233390613578,
+        "mse": 0.6132271760138296
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.1_pertubix_seed2",
+    "seed": 2
+  },
+  {
+    "block": "6.1",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "adv_gradient_penalty": 3.0,
+        "covariate_levels": {
+          "assay": [
+            "10x 3' v2",
+            "10x 3' v3"
+          ],
+          "tissue_general": [
+            "brain",
+            "colon",
+            "lung"
+          ]
+        },
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 0.0,
+        "perturbation_levels": [
+          "normal",
+          "diseased"
+        ]
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p61_pertubix_s3r-a376d6b2",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.041902534663677216,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.2080533504486084,
+        "pert_embedding_norm": 2.23764705657959
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8743055555555556,
+          "balanced_accuracy": 0.5196570553633438,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8597222222222223,
+          "balanced_accuracy": 0.4566025766510932,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.13751338919131123,
+        "silhouette_cell_type": -0.16165786981582642,
+        "silhouette_is_diseased": 0.026254504919052124
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.12612922154666117,
+        "silhouette_cell_type": -0.19780871272087097,
+        "silhouette_is_diseased": 0.010053182020783424
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9763888888888889,
+          "balanced_accuracy": 0.9764054830045383,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.8194444444444444,
+          "balanced_accuracy": 0.8194151609088751,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9736111111111111,
+          "balanced_accuracy": 0.9737365429422561,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.6833333333333333,
+          "balanced_accuracy": 0.6827127905899787,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6645833333333333,
+          "balanced_accuracy": 0.6645701477047603,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.6458333333333334,
+          "balanced_accuracy": 0.6475577622848333,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9763888888888889,
+          "balanced_accuracy": 0.9764054830045383,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.8194444444444444,
+          "balanced_accuracy": 0.8194151609088751,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9736111111111111,
+          "balanced_accuracy": 0.9737365429422561,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5229141323298837,
+        "mse": 0.6086087472079404
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.1_pertubix_seed3",
+    "seed": 3
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.1,
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 0.0,
+        "lambda_embedding_reg": 0.0,
+        "swept_knob": "lambda_adv_pert",
+        "swept_value": 0.0
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_lambda_adv_pert_0_s1-ead15491",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.02556728944182396,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.2165284156799316,
+        "pert_embedding_norm": 1.417041540145874
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8729166666666667,
+          "balanced_accuracy": 0.46927076068521106,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.85,
+          "balanced_accuracy": 0.39662899982244715,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1228.9195188492063,
+        "var_loss": 19.720026119171628
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.13919769874282467,
+        "silhouette_cell_type": -0.1689145863056183,
+        "silhouette_is_diseased": 0.024876689538359642
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0625,
+        "mean_abs_offdiag_correlation": 0.10957927326897433,
+        "silhouette_cell_type": -0.20479878783226013,
+        "silhouette_is_diseased": 0.015540591441094875
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9840277777777777,
+          "balanced_accuracy": 0.9838217008163486,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7833333333333333,
+          "balanced_accuracy": 0.7841706622194426,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9819444444444444,
+          "balanced_accuracy": 0.9817927170868348,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.6548611111111111,
+          "balanced_accuracy": 0.6553244155422887,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7048611111111112,
+          "balanced_accuracy": 0.7061878952122855,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.6548611111111111,
+          "balanced_accuracy": 0.65449212471874,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9840277777777777,
+          "balanced_accuracy": 0.9838217008163486,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7833333333333333,
+          "balanced_accuracy": 0.7841706622194426,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9819444444444444,
+          "balanced_accuracy": 0.9817927170868348,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5264117529935163,
+        "mse": 0.6083578581627703
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_lambda_adv_pert_0_seed1",
+    "seed": 1
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.1,
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 0.0,
+        "lambda_embedding_reg": 0.0,
+        "swept_knob": "lambda_adv_pert",
+        "swept_value": 0.0
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_lambda_adv_pert_0_s2-e0238a1e",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.025814300402998924,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.0832791328430176,
+        "pert_embedding_norm": 1.354346513748169
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8555555555555555,
+          "balanced_accuracy": 0.39940421133156556,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8472222222222222,
+          "balanced_accuracy": 0.38938445135499544,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1228.4273577008928,
+        "var_loss": 19.60925759209527
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.1415078926706257,
+        "silhouette_cell_type": -0.1590067595243454,
+        "silhouette_is_diseased": 0.02157662995159626
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.1350692997034185,
+        "silhouette_cell_type": -0.19681760668754578,
+        "silhouette_is_diseased": 0.013789992779493332
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9333333333333333,
+          "balanced_accuracy": 0.9330206317446781,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7520833333333333,
+          "balanced_accuracy": 0.7542455053271627,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9680555555555556,
+          "balanced_accuracy": 0.9676274109217605,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.6527777777777778,
+          "balanced_accuracy": 0.6532697639688276,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6798611111111111,
+          "balanced_accuracy": 0.6825818389721163,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.7083333333333334,
+          "balanced_accuracy": 0.7092799685801142,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9333333333333333,
+          "balanced_accuracy": 0.9330206317446781,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7520833333333333,
+          "balanced_accuracy": 0.7542455053271627,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9680555555555556,
+          "balanced_accuracy": 0.9676274109217605,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5227640217102563,
+        "mse": 0.6127592594859468
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_lambda_adv_pert_0_seed2",
+    "seed": 2
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.1,
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 0.0,
+        "swept_knob": "lambda_adv_pert",
+        "swept_value": 10.0
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_lambda_adv_pert_10_s2-492ceca9",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.035978998988866806,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.2325057983398438,
+        "pert_embedding_norm": 2.0037834644317627
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8756944444444444,
+          "balanced_accuracy": 0.45467579486843107,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8555555555555555,
+          "balanced_accuracy": 0.40185437736551677,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1228.038777281746,
+        "var_loss": 19.323064446827722
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.13364261026157362,
+        "silhouette_cell_type": -0.16216203570365906,
+        "silhouette_is_diseased": 0.02389162965118885
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.12367570565511475,
+        "silhouette_cell_type": -0.19745750725269318,
+        "silhouette_is_diseased": 0.011843966320157051
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9756944444444444,
+          "balanced_accuracy": 0.9756357097239132,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7798611111111111,
+          "balanced_accuracy": 0.7806533983357928,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9659722222222222,
+          "balanced_accuracy": 0.9658646115113813,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.675,
+          "balanced_accuracy": 0.6750939165970453,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6513888888888889,
+          "balanced_accuracy": 0.6527416152235554,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.6791666666666667,
+          "balanced_accuracy": 0.679612935362647,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9756944444444444,
+          "balanced_accuracy": 0.9756357097239132,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7798611111111111,
+          "balanced_accuracy": 0.7806533983357928,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9659722222222222,
+          "balanced_accuracy": 0.9658646115113813,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5232233390613578,
+        "mse": 0.6132271760138296
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_lambda_adv_pert_10_seed2",
+    "seed": 2
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.1,
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 0.0,
+        "swept_knob": "lambda_adv_pert",
+        "swept_value": 10.0
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_lambda_adv_pert_10_s1-3f79e009",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.0368989072740078,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.0988683700561523,
+        "pert_embedding_norm": 1.959701418876648
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8645833333333334,
+          "balanced_accuracy": 0.461142615153511,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8486111111111111,
+          "balanced_accuracy": 0.38542542460873436,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1227.632493954613,
+        "var_loss": 19.602284204392205
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.13787468793467864,
+        "silhouette_cell_type": -0.16636551916599274,
+        "silhouette_is_diseased": 0.02402978017926216
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.1322582301264519,
+        "silhouette_cell_type": -0.1955709308385849,
+        "silhouette_is_diseased": 0.011154010891914368
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9569444444444445,
+          "balanced_accuracy": 0.9568192525428834,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7763888888888889,
+          "balanced_accuracy": 0.7764227642276422,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9743055555555555,
+          "balanced_accuracy": 0.9742790558846489,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.6722222222222223,
+          "balanced_accuracy": 0.6730628132747396,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6548611111111111,
+          "balanced_accuracy": 0.6547668681815023,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.6763888888888889,
+          "balanced_accuracy": 0.676080268172843,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9569444444444445,
+          "balanced_accuracy": 0.9568192525428834,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7763888888888889,
+          "balanced_accuracy": 0.7764227642276422,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9743055555555555,
+          "balanced_accuracy": 0.9742790558846489,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.523556553358907,
+        "mse": 0.6069769988655691
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_lambda_adv_pert_10_seed1",
+    "seed": 1
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.1,
+        "lambda_adv_cov": 0.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 0.0,
+        "swept_knob": "lambda_adv_cov",
+        "swept_value": 0.0
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_lambda_adv_cov_0_s2-659cb3c5",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.032640404999256134,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 2.228327751159668,
+        "pert_embedding_norm": 1.8869891166687012
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8652777777777778,
+          "balanced_accuracy": 0.4406968780810034,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8548611111111111,
+          "balanced_accuracy": 0.3978211243842761,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1229.1292743985616,
+        "var_loss": 20.22110814896841
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.13148704713170767,
+        "silhouette_cell_type": -0.16729985177516937,
+        "silhouette_is_diseased": 0.022489314898848534
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.12148222228935843,
+        "silhouette_cell_type": -0.19322159886360168,
+        "silhouette_is_diseased": 0.010816486552357674
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9534722222222223,
+          "balanced_accuracy": 0.9535356439292351,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7736111111111111,
+          "balanced_accuracy": 0.7751736446446369,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.96875,
+          "balanced_accuracy": 0.9684657335802586,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.7868055555555555,
+          "balanced_accuracy": 0.7870847555081336,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6347222222222222,
+          "balanced_accuracy": 0.6369571431882626,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.8305555555555556,
+          "balanced_accuracy": 0.8298771319633267,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9534722222222223,
+          "balanced_accuracy": 0.9535356439292351,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7736111111111111,
+          "balanced_accuracy": 0.7751736446446369,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.96875,
+          "balanced_accuracy": 0.9684657335802586,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5223656680865686,
+        "mse": 0.6125004728539539
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_lambda_adv_cov_0_seed2",
+    "seed": 2
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.1,
+        "lambda_adv_cov": 0.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 0.0,
+        "swept_knob": "lambda_adv_cov",
+        "swept_value": 0.0
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_lambda_adv_cov_0_s1-7712bd37",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.031068840995430946,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 2.2964277267456055,
+        "pert_embedding_norm": 1.6628779172897339
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8715277777777778,
+          "balanced_accuracy": 0.4766878476335954,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8625,
+          "balanced_accuracy": 0.425557237045254,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1225.5839564732144,
+        "var_loss": 20.50140874953497
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.12292391541677798,
+        "silhouette_cell_type": -0.1705072820186615,
+        "silhouette_is_diseased": 0.0208967924118042
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.10544754363640364,
+        "silhouette_cell_type": -0.1907830536365509,
+        "silhouette_is_diseased": 0.011162062175571918
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9541666666666667,
+          "balanced_accuracy": 0.9542937464762625,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7451388888888889,
+          "balanced_accuracy": 0.7458307275380447,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9680555555555556,
+          "balanced_accuracy": 0.9679420948707352,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.7868055555555555,
+          "balanced_accuracy": 0.7878169432881008,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.66875,
+          "balanced_accuracy": 0.670436383851018,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.8229166666666666,
+          "balanced_accuracy": 0.8229611516737844,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9541666666666667,
+          "balanced_accuracy": 0.9542937464762625,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7451388888888889,
+          "balanced_accuracy": 0.7458307275380447,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9680555555555556,
+          "balanced_accuracy": 0.9679420948707352,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5227823651890622,
+        "mse": 0.6048819137300891
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_lambda_adv_cov_0_seed1",
+    "seed": 1
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.1,
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 100.0,
+        "lambda_embedding_reg": 0.0,
+        "swept_knob": "lambda_adv_pert",
+        "swept_value": 100.0
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_lambda_adv_pert_100_s2-f47b3e99",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.04795465245842934,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.091639995574951,
+        "pert_embedding_norm": 2.6638855934143066
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8708333333333333,
+          "balanced_accuracy": 0.45204424045177943,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8451388888888889,
+          "balanced_accuracy": 0.38674161506654525,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1242.9408249627977,
+        "var_loss": 18.025785016256666
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.1493214055094039,
+        "silhouette_cell_type": -0.17476612329483032,
+        "silhouette_is_diseased": 0.018824424594640732
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.14781672014420036,
+        "silhouette_cell_type": -0.21143874526023865,
+        "silhouette_is_diseased": 0.005210011266171932
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9513888888888888,
+          "balanced_accuracy": 0.9514199880759204,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7076388888888889,
+          "balanced_accuracy": 0.7086381933230834,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9840277777777777,
+          "balanced_accuracy": 0.983693321973456,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.6861111111111111,
+          "balanced_accuracy": 0.6861863976738398,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.5694444444444444,
+          "balanced_accuracy": 0.5708910539206218,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.6611111111111111,
+          "balanced_accuracy": 0.6587328838798457,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9513888888888888,
+          "balanced_accuracy": 0.9514199880759204,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7076388888888889,
+          "balanced_accuracy": 0.7086381933230834,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9840277777777777,
+          "balanced_accuracy": 0.983693321973456,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5253077963917089,
+        "mse": 0.6182145367584168
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_lambda_adv_pert_100_seed2",
+    "seed": 2
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.1,
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 100.0,
+        "lambda_embedding_reg": 0.0,
+        "swept_knob": "lambda_adv_pert",
+        "swept_value": 100.0
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_lambda_adv_pert_100_s1-43854624",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.04867566376924515,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.3928780555725098,
+        "pert_embedding_norm": 2.525602102279663
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8673611111111111,
+          "balanced_accuracy": 0.4734162928229568,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8416666666666667,
+          "balanced_accuracy": 0.3718330329888628,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1244.900699094742,
+        "var_loss": 17.757770320347376
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.15688049798497958,
+        "silhouette_cell_type": -0.18543067574501038,
+        "silhouette_is_diseased": 0.017664242535829544
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0625,
+        "mean_abs_offdiag_correlation": 0.1328571561534499,
+        "silhouette_cell_type": -0.2351546436548233,
+        "silhouette_is_diseased": 0.004663486499339342
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9951388888888889,
+          "balanced_accuracy": 0.9951980630063563,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7715277777777778,
+          "balanced_accuracy": 0.7712285456187895,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9881944444444445,
+          "balanced_accuracy": 0.9881124580979933,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.65,
+          "balanced_accuracy": 0.650819824064134,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.5458333333333333,
+          "balanced_accuracy": 0.5436731290389827,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.6222222222222222,
+          "balanced_accuracy": 0.6214584194333471,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9951388888888889,
+          "balanced_accuracy": 0.9951980630063563,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7715277777777778,
+          "balanced_accuracy": 0.7712285456187895,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9881944444444445,
+          "balanced_accuracy": 0.9881124580979933,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5265096330668592,
+        "mse": 0.6128454041582183
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_lambda_adv_pert_100_seed1",
+    "seed": 1
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.1,
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 0.0,
+        "swept_knob": "lambda_adv_cov",
+        "swept_value": 10.0
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_lambda_adv_cov_10_s1-4928f033",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.0368989072740078,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.0988683700561523,
+        "pert_embedding_norm": 1.959701418876648
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8645833333333334,
+          "balanced_accuracy": 0.461142615153511,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8486111111111111,
+          "balanced_accuracy": 0.38542542460873436,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1227.632493954613,
+        "var_loss": 19.602284204392205
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.13787468793467864,
+        "silhouette_cell_type": -0.16636551916599274,
+        "silhouette_is_diseased": 0.02402978017926216
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.1322582301264519,
+        "silhouette_cell_type": -0.1955709308385849,
+        "silhouette_is_diseased": 0.011154010891914368
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9569444444444445,
+          "balanced_accuracy": 0.9568192525428834,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7763888888888889,
+          "balanced_accuracy": 0.7764227642276422,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9743055555555555,
+          "balanced_accuracy": 0.9742790558846489,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.6722222222222223,
+          "balanced_accuracy": 0.6730628132747396,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6548611111111111,
+          "balanced_accuracy": 0.6547668681815023,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.6763888888888889,
+          "balanced_accuracy": 0.676080268172843,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9569444444444445,
+          "balanced_accuracy": 0.9568192525428834,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7763888888888889,
+          "balanced_accuracy": 0.7764227642276422,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9743055555555555,
+          "balanced_accuracy": 0.9742790558846489,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.523556553358907,
+        "mse": 0.6069769988655691
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_lambda_adv_cov_10_seed1",
+    "seed": 1
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.1,
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 0.0,
+        "swept_knob": "lambda_adv_cov",
+        "swept_value": 10.0
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_lambda_adv_cov_10_s2-a876f813",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.035978998988866806,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.2325057983398438,
+        "pert_embedding_norm": 2.0037834644317627
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8756944444444444,
+          "balanced_accuracy": 0.45467579486843107,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8555555555555555,
+          "balanced_accuracy": 0.40185437736551677,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1228.038777281746,
+        "var_loss": 19.323064446827722
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.13364261026157362,
+        "silhouette_cell_type": -0.16216203570365906,
+        "silhouette_is_diseased": 0.02389162965118885
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.12367570565511475,
+        "silhouette_cell_type": -0.19745750725269318,
+        "silhouette_is_diseased": 0.011843966320157051
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9756944444444444,
+          "balanced_accuracy": 0.9756357097239132,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7798611111111111,
+          "balanced_accuracy": 0.7806533983357928,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9659722222222222,
+          "balanced_accuracy": 0.9658646115113813,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.675,
+          "balanced_accuracy": 0.6750939165970453,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6513888888888889,
+          "balanced_accuracy": 0.6527416152235554,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.6791666666666667,
+          "balanced_accuracy": 0.679612935362647,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9756944444444444,
+          "balanced_accuracy": 0.9756357097239132,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7798611111111111,
+          "balanced_accuracy": 0.7806533983357928,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9659722222222222,
+          "balanced_accuracy": 0.9658646115113813,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5232233390613578,
+        "mse": 0.6132271760138296
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_lambda_adv_cov_10_seed2",
+    "seed": 2
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.1,
+        "lambda_adv_cov": 100.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 0.0,
+        "swept_knob": "lambda_adv_cov",
+        "swept_value": 100.0
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_lambda_adv_cov_100_s1-16740169",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.044045038521289825,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.8845198154449463,
+        "pert_embedding_norm": 1.9921684265136719
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8625,
+          "balanced_accuracy": 0.42808283857037527,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8513888888888889,
+          "balanced_accuracy": 0.3830032755181911,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1254.433617001488,
+        "var_loss": 18.600850762261285
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.1448889000455183,
+        "silhouette_cell_type": -0.17834773659706116,
+        "silhouette_is_diseased": 0.021994497627019882
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.14891789958887464,
+        "silhouette_cell_type": -0.22113527357578278,
+        "silhouette_is_diseased": 0.009609881788492203
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9701388888888889,
+          "balanced_accuracy": 0.9704295677291299,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7513888888888889,
+          "balanced_accuracy": 0.7507817385866167,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9215277777777777,
+          "balanced_accuracy": 0.9214538274326124,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.5402777777777777,
+          "balanced_accuracy": 0.5385313448512886,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6479166666666667,
+          "balanced_accuracy": 0.6463935793204085,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.38819444444444445,
+          "balanced_accuracy": 0.3875820820131331,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9701388888888889,
+          "balanced_accuracy": 0.9704295677291299,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7513888888888889,
+          "balanced_accuracy": 0.7507817385866167,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9215277777777777,
+          "balanced_accuracy": 0.9214538274326124,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5297734922906987,
+        "mse": 0.6167406605747316
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_lambda_adv_cov_100_seed1",
+    "seed": 1
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.1,
+        "lambda_adv_cov": 100.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 0.0,
+        "swept_knob": "lambda_adv_cov",
+        "swept_value": 100.0
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_lambda_adv_cov_100_s2-e1ecf9ba",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.027472546324133873,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 4.222328186035156,
+        "pert_embedding_norm": 1.7191872596740723
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8597222222222223,
+          "balanced_accuracy": 0.43891473010855486,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8444444444444444,
+          "balanced_accuracy": 0.3808988134617486,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1254.5565297929068,
+        "var_loss": 18.916258699931795
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.13216116801432834,
+        "silhouette_cell_type": -0.16977855563163757,
+        "silhouette_is_diseased": 0.016848314553499222
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0625,
+        "mean_abs_offdiag_correlation": 0.12810019751244656,
+        "silhouette_cell_type": -0.20927844941616058,
+        "silhouette_is_diseased": 0.00943891704082489
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7458333333333333,
+          "balanced_accuracy": 0.74640542064884,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9993055555555556,
+          "balanced_accuracy": 0.9992559523809524,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.5993055555555555,
+          "balanced_accuracy": 0.6004748407710905,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.61875,
+          "balanced_accuracy": 0.6190306031785275,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.44583333333333336,
+          "balanced_accuracy": 0.4495923339577197,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7458333333333333,
+          "balanced_accuracy": 0.74640542064884,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9993055555555556,
+          "balanced_accuracy": 0.9992559523809524,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5286674033211468,
+        "mse": 0.6233123805271509
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_lambda_adv_cov_100_seed2",
+    "seed": 2
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.1,
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 0.0,
+        "swept_knob": "lambda_embedding_reg",
+        "swept_value": 0.0
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_lambda_embedding_reg_0_s1-94b44a08",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.0368989072740078,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.0988683700561523,
+        "pert_embedding_norm": 1.959701418876648
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8645833333333334,
+          "balanced_accuracy": 0.461142615153511,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8486111111111111,
+          "balanced_accuracy": 0.38542542460873436,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1227.632493954613,
+        "var_loss": 19.602284204392205
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.13787468793467864,
+        "silhouette_cell_type": -0.16636551916599274,
+        "silhouette_is_diseased": 0.02402978017926216
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.1322582301264519,
+        "silhouette_cell_type": -0.1955709308385849,
+        "silhouette_is_diseased": 0.011154010891914368
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9569444444444445,
+          "balanced_accuracy": 0.9568192525428834,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7763888888888889,
+          "balanced_accuracy": 0.7764227642276422,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9743055555555555,
+          "balanced_accuracy": 0.9742790558846489,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.6722222222222223,
+          "balanced_accuracy": 0.6730628132747396,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6548611111111111,
+          "balanced_accuracy": 0.6547668681815023,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.6763888888888889,
+          "balanced_accuracy": 0.676080268172843,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9569444444444445,
+          "balanced_accuracy": 0.9568192525428834,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7763888888888889,
+          "balanced_accuracy": 0.7764227642276422,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9743055555555555,
+          "balanced_accuracy": 0.9742790558846489,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.523556553358907,
+        "mse": 0.6069769988655691
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_lambda_embedding_reg_0_seed1",
+    "seed": 1
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.1,
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 0.0,
+        "swept_knob": "lambda_embedding_reg",
+        "swept_value": 0.0
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_lambda_embedding_reg_0_s2-5cb29a8c",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.035978998988866806,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.2325057983398438,
+        "pert_embedding_norm": 2.0037834644317627
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8756944444444444,
+          "balanced_accuracy": 0.45467579486843107,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8555555555555555,
+          "balanced_accuracy": 0.40185437736551677,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1228.038777281746,
+        "var_loss": 19.323064446827722
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.13364261026157362,
+        "silhouette_cell_type": -0.16216203570365906,
+        "silhouette_is_diseased": 0.02389162965118885
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.12367570565511475,
+        "silhouette_cell_type": -0.19745750725269318,
+        "silhouette_is_diseased": 0.011843966320157051
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9756944444444444,
+          "balanced_accuracy": 0.9756357097239132,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7798611111111111,
+          "balanced_accuracy": 0.7806533983357928,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9659722222222222,
+          "balanced_accuracy": 0.9658646115113813,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.675,
+          "balanced_accuracy": 0.6750939165970453,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6513888888888889,
+          "balanced_accuracy": 0.6527416152235554,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.6791666666666667,
+          "balanced_accuracy": 0.679612935362647,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9756944444444444,
+          "balanced_accuracy": 0.9756357097239132,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7798611111111111,
+          "balanced_accuracy": 0.7806533983357928,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9659722222222222,
+          "balanced_accuracy": 0.9658646115113813,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5232233390613578,
+        "mse": 0.6132271760138296
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_lambda_embedding_reg_0_seed2",
+    "seed": 2
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.1,
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 0.1,
+        "swept_knob": "lambda_embedding_reg",
+        "swept_value": 0.1
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_lambda_embedding_reg_0p1_s1-bfde4eb1",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.036097392439842224,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.1037609577178955,
+        "pert_embedding_norm": 1.8987942934036255
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8631944444444445,
+          "balanced_accuracy": 0.4509346706053906,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8520833333333333,
+          "balanced_accuracy": 0.40079938922010927,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1227.129849485367,
+        "var_loss": 19.689613596598306
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.13527602836346395,
+        "silhouette_cell_type": -0.16693897545337677,
+        "silhouette_is_diseased": 0.023889334872364998
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.1297615131232502,
+        "silhouette_cell_type": -0.19656223058700562,
+        "silhouette_is_diseased": 0.0114745507016778
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9548611111111112,
+          "balanced_accuracy": 0.9545852995466446,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7652777777777777,
+          "balanced_accuracy": 0.7652004725175456,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9722222222222222,
+          "balanced_accuracy": 0.9722298755567801,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.6694444444444444,
+          "balanced_accuracy": 0.6704948292773345,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6555555555555556,
+          "balanced_accuracy": 0.6552706552706553,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.6722222222222223,
+          "balanced_accuracy": 0.6718097074895533,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9548611111111112,
+          "balanced_accuracy": 0.9545852995466446,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7652777777777777,
+          "balanced_accuracy": 0.7652004725175456,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9722222222222222,
+          "balanced_accuracy": 0.9722298755567801,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5234982090033177,
+        "mse": 0.606655060480886
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_lambda_embedding_reg_0p1_seed1",
+    "seed": 1
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.1,
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 0.1,
+        "swept_knob": "lambda_embedding_reg",
+        "swept_value": 0.1
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_lambda_embedding_reg_0p1_s2-f821e5fb",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.035481519997119904,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.2029051780700684,
+        "pert_embedding_norm": 1.96251380443573
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8694444444444445,
+          "balanced_accuracy": 0.4437161136360403,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8520833333333333,
+          "balanced_accuracy": 0.39360472876045643,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1228.3171216207838,
+        "var_loss": 19.290030343191965
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.13418555255033945,
+        "silhouette_cell_type": -0.16263146698474884,
+        "silhouette_is_diseased": 0.02337740734219551
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.12484457809332004,
+        "silhouette_cell_type": -0.19895994663238525,
+        "silhouette_is_diseased": 0.011609727516770363
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9708333333333333,
+          "balanced_accuracy": 0.9707628516686959,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7694444444444445,
+          "balanced_accuracy": 0.7702482403751807,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.96875,
+          "balanced_accuracy": 0.9681829084619071,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.6833333333333333,
+          "balanced_accuracy": 0.6835777641000311,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6513888888888889,
+          "balanced_accuracy": 0.6530931538812186,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.6847222222222222,
+          "balanced_accuracy": 0.6847629626044544,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9708333333333333,
+          "balanced_accuracy": 0.9707628516686959,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7694444444444445,
+          "balanced_accuracy": 0.7702482403751807,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.96875,
+          "balanced_accuracy": 0.9681829084619071,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5230932490168686,
+        "mse": 0.61303935761578
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_lambda_embedding_reg_0p1_seed2",
+    "seed": 2
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.1,
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 10.0,
+        "swept_knob": "lambda_embedding_reg",
+        "swept_value": 10.0
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_lambda_embedding_reg_10_s1-777bf5e0",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.02358047477900982,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 2.031794309616089,
+        "pert_embedding_norm": 1.2257200479507446
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8645833333333334,
+          "balanced_accuracy": 0.46345263920094537,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8527777777777777,
+          "balanced_accuracy": 0.41650455172929635,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1227.9878169952876,
+        "var_loss": 19.96707503303649
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.12496950829593315,
+        "silhouette_cell_type": -0.17398279905319214,
+        "silhouette_is_diseased": 0.019359787926077843
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.12234621483421583,
+        "silhouette_cell_type": -0.19327203929424286,
+        "silhouette_is_diseased": 0.01134848315268755
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9319444444444445,
+          "balanced_accuracy": 0.9322631469195777,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7298611111111111,
+          "balanced_accuracy": 0.7297095406851504,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9444444444444444,
+          "balanced_accuracy": 0.9445630711300913,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.7041666666666667,
+          "balanced_accuracy": 0.7045698530263595,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6409722222222223,
+          "balanced_accuracy": 0.6408345493711347,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.74375,
+          "balanced_accuracy": 0.743559718969555,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9319444444444445,
+          "balanced_accuracy": 0.9322631469195777,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7298611111111111,
+          "balanced_accuracy": 0.7297095406851504,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9444444444444444,
+          "balanced_accuracy": 0.9445630711300913,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5228755845935519,
+        "mse": 0.6063173628462981
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_lambda_embedding_reg_10_seed1",
+    "seed": 1
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.01,
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 0.0,
+        "swept_knob": "beta",
+        "swept_value": 0.01
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_beta_0p01_s1-66a68c1b",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.026636116206645966,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.1616737842559814,
+        "pert_embedding_norm": 2.057080030441284
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8666666666666667,
+          "balanced_accuracy": 0.4472855084766046,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8520833333333333,
+          "balanced_accuracy": 0.4103691222067702,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1204.7532412574405,
+        "var_loss": 7.82707997882177
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.14255439142049223,
+        "silhouette_cell_type": -0.17784635722637177,
+        "silhouette_is_diseased": 0.019051337614655495
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.1415256512451603,
+        "silhouette_cell_type": -0.1967615783214569,
+        "silhouette_is_diseased": 0.011158713139593601
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9284722222222223,
+          "balanced_accuracy": 0.9285540512361078,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7291666666666666,
+          "balanced_accuracy": 0.7294142172190953,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9527777777777777,
+          "balanced_accuracy": 0.9526909124305459,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.6986111111111111,
+          "balanced_accuracy": 0.6995188408931178,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6541666666666667,
+          "balanced_accuracy": 0.6543673129038983,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.7430555555555556,
+          "balanced_accuracy": 0.7426527988244479,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9284722222222223,
+          "balanced_accuracy": 0.9285540512361078,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7291666666666666,
+          "balanced_accuracy": 0.7294142172190953,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9527777777777777,
+          "balanced_accuracy": 0.9526909124305459,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.517861482195835,
+        "mse": 0.5973483748565607
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_beta_0p01_seed1",
+    "seed": 1
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.01,
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 0.0,
+        "swept_knob": "beta",
+        "swept_value": 0.01
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_beta_0p01_s2-5cb74027",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.025465188547968864,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.3333778381347656,
+        "pert_embedding_norm": 2.0161468982696533
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.86875,
+          "balanced_accuracy": 0.4268680157984979,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8583333333333333,
+          "balanced_accuracy": 0.4101035598475273,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1208.0382014198908,
+        "var_loss": 7.581338912721664
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.15225953769994485,
+        "silhouette_cell_type": -0.18456509709358215,
+        "silhouette_is_diseased": 0.01737234555184841
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.15756783015246575,
+        "silhouette_cell_type": -0.2063702493906021,
+        "silhouette_is_diseased": 0.011220775544643402
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9722222222222222,
+          "balanced_accuracy": 0.9722369611734221,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7409722222222223,
+          "balanced_accuracy": 0.7416635118325594,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9444444444444444,
+          "balanced_accuracy": 0.9438001978628238,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.6930555555555555,
+          "balanced_accuracy": 0.6930475670440053,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6493055555555556,
+          "balanced_accuracy": 0.650680671554728,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.7277777777777777,
+          "balanced_accuracy": 0.7283940019479612,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9722222222222222,
+          "balanced_accuracy": 0.9722369611734221,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7409722222222223,
+          "balanced_accuracy": 0.7416635118325594,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9444444444444444,
+          "balanced_accuracy": 0.9438001978628238,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.517929372502877,
+        "mse": 0.6047641908088213
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_beta_0p01_seed2",
+    "seed": 2
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.1,
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 10.0,
+        "swept_knob": "lambda_embedding_reg",
+        "swept_value": 10.0
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_lambda_embedding_reg_10_s2-43c18dc7",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.02428475022315979,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 2.132420778274536,
+        "pert_embedding_norm": 1.3297319412231445
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8673611111111111,
+          "balanced_accuracy": 0.4383059764108152,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8576388888888888,
+          "balanced_accuracy": 0.4035244693998511,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1230.3203210255456,
+        "var_loss": 19.585199374244326
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.1312063498698348,
+        "silhouette_cell_type": -0.17285682260990143,
+        "silhouette_is_diseased": 0.0197505634278059
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.1298785774310468,
+        "silhouette_cell_type": -0.19809332489967346,
+        "silhouette_is_diseased": 0.011912954971194267
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9472222222222222,
+          "balanced_accuracy": 0.9471250041001082,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7333333333333333,
+          "balanced_accuracy": 0.7342908576770635,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9465277777777777,
+          "balanced_accuracy": 0.9461808644058535,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.7201388888888889,
+          "balanced_accuracy": 0.7202964040603612,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6465277777777778,
+          "balanced_accuracy": 0.6481001460237501,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.7513888888888889,
+          "balanced_accuracy": 0.7519824797825384,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9472222222222222,
+          "balanced_accuracy": 0.9471250041001082,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7333333333333333,
+          "balanced_accuracy": 0.7342908576770635,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9465277777777777,
+          "balanced_accuracy": 0.9461808644058535,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5231100190720275,
+        "mse": 0.6126225198432554
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_lambda_embedding_reg_10_seed2",
+    "seed": 2
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.1,
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 0.0,
+        "swept_knob": "beta",
+        "swept_value": 0.1
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_beta_0p1_s1-33d868e6",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.0368989072740078,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.0988683700561523,
+        "pert_embedding_norm": 1.959701418876648
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8645833333333334,
+          "balanced_accuracy": 0.461142615153511,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8486111111111111,
+          "balanced_accuracy": 0.38542542460873436,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1227.632493954613,
+        "var_loss": 19.602284204392205
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.13787468793467864,
+        "silhouette_cell_type": -0.16636551916599274,
+        "silhouette_is_diseased": 0.02402978017926216
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.1322582301264519,
+        "silhouette_cell_type": -0.1955709308385849,
+        "silhouette_is_diseased": 0.011154010891914368
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9569444444444445,
+          "balanced_accuracy": 0.9568192525428834,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7763888888888889,
+          "balanced_accuracy": 0.7764227642276422,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9743055555555555,
+          "balanced_accuracy": 0.9742790558846489,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.6722222222222223,
+          "balanced_accuracy": 0.6730628132747396,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6548611111111111,
+          "balanced_accuracy": 0.6547668681815023,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.6763888888888889,
+          "balanced_accuracy": 0.676080268172843,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9569444444444445,
+          "balanced_accuracy": 0.9568192525428834,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7763888888888889,
+          "balanced_accuracy": 0.7764227642276422,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9743055555555555,
+          "balanced_accuracy": 0.9742790558846489,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.523556553358907,
+        "mse": 0.6069769988655691
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_beta_0p1_seed1",
+    "seed": 1
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 1.0,
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 0.0,
+        "swept_knob": "beta",
+        "swept_value": 1.0
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_beta_1p0_s2-a576c3a1",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.04904361441731453,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.1261425018310547,
+        "pert_embedding_norm": 2.0980868339538574
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8645833333333334,
+          "balanced_accuracy": 0.44387470351705344,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8493055555555555,
+          "balanced_accuracy": 0.3882936995029686,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1278.81222640749,
+        "var_loss": 46.03815244644407
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.167348349197773,
+        "silhouette_cell_type": -0.17823614180088043,
+        "silhouette_is_diseased": 0.034039318561553955
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.12391470643287077,
+        "silhouette_cell_type": -0.22404831647872925,
+        "silhouette_is_diseased": 0.01157066598534584
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9979166666666667,
+          "balanced_accuracy": 0.9979055682364132,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.85,
+          "balanced_accuracy": 0.85070809929615,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9972222222222222,
+          "balanced_accuracy": 0.9971682697087186,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.6555555555555556,
+          "balanced_accuracy": 0.655347795299443,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6444444444444445,
+          "balanced_accuracy": 0.6458885429302099,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.6159722222222223,
+          "balanced_accuracy": 0.6167689094382132,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9979166666666667,
+          "balanced_accuracy": 0.9979055682364132,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.85,
+          "balanced_accuracy": 0.85070809929615,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9972222222222222,
+          "balanced_accuracy": 0.9971682697087186,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5351861696784866,
+        "mse": 0.6333533423558246
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_beta_1_seed2",
+    "seed": 2
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 0.1,
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 0.0,
+        "swept_knob": "beta",
+        "swept_value": 0.1
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_beta_0p1_s2-d1f9b3eb",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.035978998988866806,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.2325057983398438,
+        "pert_embedding_norm": 2.0037834644317627
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8756944444444444,
+          "balanced_accuracy": 0.45467579486843107,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.8555555555555555,
+          "balanced_accuracy": 0.40185437736551677,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1228.038777281746,
+        "var_loss": 19.323064446827722
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.13364261026157362,
+        "silhouette_cell_type": -0.16216203570365906,
+        "silhouette_is_diseased": 0.02389162965118885
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.12367570565511475,
+        "silhouette_cell_type": -0.19745750725269318,
+        "silhouette_is_diseased": 0.011843966320157051
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9756944444444444,
+          "balanced_accuracy": 0.9756357097239132,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7798611111111111,
+          "balanced_accuracy": 0.7806533983357928,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9659722222222222,
+          "balanced_accuracy": 0.9658646115113813,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.675,
+          "balanced_accuracy": 0.6750939165970453,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6513888888888889,
+          "balanced_accuracy": 0.6527416152235554,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.6791666666666667,
+          "balanced_accuracy": 0.679612935362647,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9756944444444444,
+          "balanced_accuracy": 0.9756357097239132,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.7798611111111111,
+          "balanced_accuracy": 0.7806533983357928,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9659722222222222,
+          "balanced_accuracy": 0.9658646115113813,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5232233390613578,
+        "mse": 0.6132271760138296
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_beta_0p1_seed2",
+    "seed": 2
+  },
+  {
+    "block": "6.2",
+    "config": {
+      "general": {
+        "anneal_function": "logistic-mid",
+        "batch_size": 128,
+        "beta": 0.1,
+        "checkpoint_interval": 20,
+        "data_case": "Multi Single Cell",
+        "device": "cuda",
+        "drop_p": 0.1,
+        "enc_factor": 4,
+        "epochs": 60,
+        "k_filter": 2000,
+        "latent_dim": 16,
+        "learning_rate": 0.001,
+        "loss_reduction": "sum",
+        "n_layers": 2,
+        "reproducible": true,
+        "scaling": "STANDARD"
+      },
+      "pipeline_specific": {
+        "beta": 1.0,
+        "lambda_adv_cov": 10.0,
+        "lambda_adv_pert": 10.0,
+        "lambda_embedding_reg": 0.0,
+        "swept_knob": "beta",
+        "swept_value": 1.0
+      },
+      "subset": {
+        "batch": "assay",
+        "cells_per_combination": 600,
+        "control_level": "normal",
+        "covariate": "tissue_general",
+        "perturbation": "is_diseased",
+        "subset_seed": 218
+      }
+    },
+    "job_id": "p62_beta_1p0_s1-0bf7142e",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.0511784590780735,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 2.9825191497802734,
+        "pert_embedding_norm": 1.9690479040145874
+      },
+      "downstream": {
+        "cell_type": {
+          "accuracy": 0.8652777777777778,
+          "balanced_accuracy": 0.4674571518128753,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "downstream_basal": {
+        "cell_type": {
+          "accuracy": 0.85,
+          "balanced_accuracy": 0.38493390698707214,
+          "chance": 0.09090909090909091,
+          "n_classes": 11
+        }
+      },
+      "final_sub_losses": {
+        "recon_loss": 1276.7799626426092,
+        "var_loss": 46.315298897879465
+      },
+      "latent_kind": "composed",
+      "latent_structure": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.15837916524211912,
+        "silhouette_cell_type": -0.17706432938575745,
+        "silhouette_is_diseased": 0.03378244861960411
+      },
+      "latent_structure_basal": {
+        "dead_dimension_share": 0.0,
+        "mean_abs_offdiag_correlation": 0.11949369760588152,
+        "silhouette_cell_type": -0.21772584319114685,
+        "silhouette_is_diseased": 0.011164442636072636
+      },
+      "leakage": {
+        "assay": {
+          "accuracy": 0.9923611111111111,
+          "balanced_accuracy": 0.9923752114242463,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.8291666666666667,
+          "balanced_accuracy": 0.8297894517406712,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9979166666666667,
+          "balanced_accuracy": 0.9979508196721311,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.6618055555555555,
+          "balanced_accuracy": 0.661978004155114,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.6229166666666667,
+          "balanced_accuracy": 0.6232193732193733,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.6284722222222222,
+          "balanced_accuracy": 0.6275887404141984,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "leakage_composed": {
+        "assay": {
+          "accuracy": 0.9923611111111111,
+          "balanced_accuracy": 0.9923752114242463,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.8291666666666667,
+          "balanced_accuracy": 0.8297894517406712,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.9979166666666667,
+          "balanced_accuracy": 0.9979508196721311,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "reconstruction": {
+        "mae": 0.5361063526076547,
+        "mse": 0.6272370447081386
+      }
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.2_beta_1_seed1",
+    "seed": 1
+  },
+  {
+    "block": "6.4",
+    "config": {
+      "custom_splits_sizes": {
+        "test": 1800,
+        "train": 4800,
+        "valid": 600
+      },
+      "holdout_combination": [
+        "diseased",
+        "colon"
+      ]
+    },
+    "job_id": "holdout_pertubix_s1-396197ac",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.03351970762014389,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 2.91439151763916,
+        "pert_embedding_norm": 1.749076247215271
+      },
+      "holdout_combination": "diseased x colon",
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.6077777777777778,
+          "balanced_accuracy": 0.6077777777777778,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.2872222222222222,
+          "balanced_accuracy": 0.49841488980927545,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.35444444444444445,
+          "balanced_accuracy": 0.5496180672101209,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "mse_held_out": 0.580375943853365,
+      "mse_seen_combinations": 0.6456161546611439,
+      "n_held_out_cells": 1200
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.4_pertubix_holdout_seed1",
+    "seed": 1
+  },
+  {
+    "block": "6.4",
+    "config": {
+      "custom_splits_sizes": {
+        "test": 1800,
+        "train": 4800,
+        "valid": 600
+      },
+      "holdout_combination": [
+        "diseased",
+        "colon"
+      ]
+    },
+    "job_id": "holdout_pertubix_s2-535033fb",
+    "metrics": {
+      "counterfactual": {
+        "counterfactual_mean_abs_shift": 0.033407166600227356,
+        "counterfactual_target_level": "diseased",
+        "cov_embedding_norm_mean": 3.110067367553711,
+        "pert_embedding_norm": 1.8407130241394043
+      },
+      "holdout_combination": "diseased x colon",
+      "leakage_basal": {
+        "assay": {
+          "accuracy": 0.6388888888888888,
+          "balanced_accuracy": 0.639569122503781,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "is_diseased": {
+          "accuracy": 0.2816666666666667,
+          "balanced_accuracy": 0.4925405253167946,
+          "chance": 0.5,
+          "n_classes": 2
+        },
+        "tissue_general": {
+          "accuracy": 0.44277777777777777,
+          "balanced_accuracy": 0.6142804344210392,
+          "chance": 0.3333333333333333,
+          "n_classes": 3
+        }
+      },
+      "mse_held_out": 0.6187819255233562,
+      "mse_seen_combinations": 0.7010718026672932,
+      "n_held_out_cells": 1200
+    },
+    "pipeline": "pertubix",
+    "run_id": "6.4_pertubix_holdout_seed2",
+    "seed": 2
+  },
+  {
+    "block": "6.4",
+    "config": {
+      "custom_splits_sizes": {
+        "test": 1800,
+        "train": 4800,
+        "valid": 600
+      },
+      "holdout_combination": [
+        "diseased",
+        "colon"
+      ]
+    },
+    "job_id": "holdout_varix_s1-3bfd6c04",
+    "metrics": {
+      "holdout_combination": "diseased x colon",
+      "mse_held_out": 0.5668564715501135,
+      "mse_seen_combinations": 0.642606276492082,
+      "n_held_out_cells": 1200
+    },
+    "pipeline": "varix",
+    "run_id": "6.4_varix_holdout_seed1",
+    "seed": 1
+  },
+  {
+    "block": "6.4",
+    "config": {
+      "custom_splits_sizes": {
+        "test": 1800,
+        "train": 4800,
+        "valid": 600
+      },
+      "holdout_combination": [
+        "diseased",
+        "colon"
+      ]
+    },
+    "job_id": "holdout_varix_s2-e7e587fb",
+    "metrics": {
+      "holdout_combination": "diseased x colon",
+      "mse_held_out": 0.6159214456036481,
+      "mse_seen_combinations": 0.6997658227910795,
+      "n_held_out_cells": 1200
+    },
+    "pipeline": "varix",
+    "run_id": "6.4_varix_holdout_seed2",
+    "seed": 2
+  }
+]

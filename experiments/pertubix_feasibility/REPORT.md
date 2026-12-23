@@ -249,7 +249,7 @@ them; no quantity is repeated here in prose.
 [ok]   hash chain intact: jobs.jsonl
 [ok]   hash chain intact: notes.jsonl
 [ok]   no timestamp in the future
-[ok]   unattributed API calls <= 10%            4/322 = 1.2%
+[ok]   unattributed API calls <= 10%            4/342 = 1.2%
 [FAIL] authoritative token totals are complete  no cost-state record found
 [ok]   every value carries source+method
 [ok]   every metrics.json run has a matching job_id

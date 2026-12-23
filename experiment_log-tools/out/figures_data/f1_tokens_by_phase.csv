@@ -1,5 +1,5 @@
 phase,model,stream,calls,input_tokens,cache_creation_input_tokens,cache_read_input_tokens,output_tokens,thinking_tokens
 A_context_warmup,claude-opus-5,main,51,102,173176,6795401,30061,16530
 B_core_implementation,claude-opus-5,main,78,156,143562,21416161,107592,24114
-C_test_improve_tutorial,claude-opus-5,main,189,378,241330,32721376,128823,31902
+C_test_improve_tutorial,claude-opus-5,main,209,418,261919,37839385,142006,34428
 unattributed,claude-opus-5,main,4,8,24234,137218,693,77

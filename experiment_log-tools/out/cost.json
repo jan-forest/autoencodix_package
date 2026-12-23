@@ -1,8 +1,8 @@
 {
  "schema_version": 2,
  "generated_by": "experiment_log-tools/collect/build_report.py",
- "generated_at": "2026-12-23T14:21:37.937Z",
- "git_head": "b84d0325715fb45f0ef0a2999efea2ac10863528",
+ "generated_at": "2026-12-23T14:25:06.480Z",
+ "git_head": "4f1515b1ae070120a0cbc13ce40c5df51b86da2e",
  "readme": "Every value carries source and method. 'estimated' is not a permitted source; a value that cannot be measured is 'unknown'. The three buckets agent / compute / data are reported separately and MUST NOT be summed: a background job's compute time overlaps the agent's own working time.",
  "environment": {
   "generated_at": "2026-12-23T11:39:24.246Z",
@@ -84,12 +84,12 @@
    "n_cost_state_records": 0
   },
   "per_call_lower_bound": {
-   "input_tokens": 644,
-   "cache_creation_input_tokens": 582302,
-   "cache_read_input_tokens": 61070156,
-   "output_tokens": 267169,
-   "thinking_tokens": 72623,
-   "calls": 322
+   "input_tokens": 684,
+   "cache_creation_input_tokens": 602891,
+   "cache_read_input_tokens": 66188165,
+   "output_tokens": 280352,
+   "thinking_tokens": 75149,
+   "calls": 342
   },
   "reconciliation": {},
   "by_phase": {
@@ -118,15 +118,15 @@
     "calls": 78
    },
    "C_test_improve_tutorial|claude-opus-5|main": {
-    "input_tokens": 378,
-    "cache_creation_input_tokens": 241330,
-    "cache_read_input_tokens": 32721376,
-    "output_tokens": 128823,
-    "thinking_tokens": 31902,
-    "calls": 189
+    "input_tokens": 418,
+    "cache_creation_input_tokens": 261919,
+    "cache_read_input_tokens": 37839385,
+    "output_tokens": 142006,
+    "thinking_tokens": 34428,
+    "calls": 209
    }
   },
-  "n_api_calls": 322,
+  "n_api_calls": 342,
   "cost_usd_recomputed_from_pricing_json": {
    "value": null,
    "source": "unknown",
@@ -154,17 +154,17 @@
    },
    "from_timestamps": {
     "model_latency_s": {
-     "value": 2206.2,
+     "value": 2326.4,
      "source": "derived",
      "method": "sum over consecutive (user -> assistant) timestamp gaps < 3600 s"
     },
     "tool_exec_s": {
-     "value": 5874.3,
+     "value": 5885.7,
      "source": "derived",
      "method": "sum over consecutive (assistant -> user) timestamp gaps < 3600 s"
     },
     "agent_active_s": {
-     "value": 9328.2,
+     "value": 9538.0,
      "source": "derived",
      "method": "transcript span minus idle gaps > 600 s (0 gaps removed)"
     },
@@ -396,7 +396,7 @@
   }
  },
  "phases": {
-  "n_markers": 5,
+  "n_markers": 6,
   "segments": [
    {
     "phase": "A_context_warmup",
@@ -432,6 +432,13 @@
     "tag": "6.1",
     "why": "re-running the Pertubix runs of blocks 6.1 and 6.2 after the reproducibility fix",
     "timestamp": "2026-12-23T13:36:20.922Z"
+   },
+   {
+    "phase": "C_test_improve_tutorial",
+    "event": "exit",
+    "tag": "",
+    "why": "all four evaluation blocks measured, tutorial executed and committed, report written",
+    "timestamp": "2026-12-23T14:25:06.213Z"
    }
   ]
  }

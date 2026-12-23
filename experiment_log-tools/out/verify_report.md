@@ -1,6 +1,6 @@
 # Verification report
 
-Generated 2026-12-23T14:21:52.509Z at commit `b84d0325715fb45f0ef0a2999efea2ac10863528`.
+Generated 2026-12-23T14:25:07.995Z at commit `4f1515b1ae070120a0cbc13ce40c5df51b86da2e`.
 
 **Result: FAIL**
 
@@ -10,7 +10,7 @@ Generated 2026-12-23T14:21:52.509Z at commit `b84d0325715fb45f0ef0a2999efea2ac10
 | hash chain intact: jobs.jsonl | pass |  |
 | hash chain intact: notes.jsonl | pass |  |
 | no timestamp in the future | pass |  |
-| unattributed API calls <= 10% | pass | 4/322 = 1.2% |
+| unattributed API calls <= 10% | pass | 4/342 = 1.2% |
 | authoritative token totals are complete | **fail** | no cost-state record found |
 | every value carries source+method | pass |  |
 | every metrics.json run has a matching job_id | pass |  |

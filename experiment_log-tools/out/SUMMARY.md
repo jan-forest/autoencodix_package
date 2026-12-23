@@ -81,9 +81,9 @@ Source data: `figures_data/`.
 
 ## Verification
 
-Generated 2026-12-23T14:25:07.995Z at commit `4f1515b1ae070120a0cbc13ce40c5df51b86da2e`.
+Generated 2026-12-23T14:43:29.082Z at commit `b8fc6c125d51d9451955aa94ee4c135cef6306b0`.
 
-**Result: FAIL**
+**Result: PASS**
 
 | Check | Result | Detail |
 |---|---|---|
@@ -91,15 +91,11 @@ Generated 2026-12-23T14:25:07.995Z at commit `4f1515b1ae070120a0cbc13ce40c5df51b
 | hash chain intact: jobs.jsonl | pass |  |
 | hash chain intact: notes.jsonl | pass |  |
 | no timestamp in the future | pass |  |
-| unattributed API calls <= 10% | pass | 4/342 = 1.2% |
-| authoritative token totals are complete | **fail** | no cost-state record found |
+| unattributed API calls <= 10% | pass | 8/346 = 2.3% |
+| authoritative token totals are complete | pass |  |
 | every value carries source+method | pass |  |
 | every metrics.json run has a matching job_id | pass |  |
 | no cpu job on a CUDA machine without a reason | pass | [] |
 | timing-claim jobs (6.1/6.3/tutorial) ran alone | pass | [] |
-
-## Failures
-
-- no cost-state record was found, so there are no authoritative token totals; only the per-call lower bound is available
 
 

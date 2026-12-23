@@ -25,6 +25,7 @@ import _paths
 import matplotlib
 
 matplotlib.use("Agg")
+import matplotlib.patches
 import matplotlib.pyplot as plt
 
 # Documented categorical palette, light surface, in fixed order.
@@ -132,7 +133,14 @@ def number(row, key, default=0.0):
 
 
 def fig_tokens_by_phase():
-    """Stacked token classes per phase. Returns the figure name or None."""
+    """One panel per token class, per phase. Returns the figure name or None.
+
+    Deliberately not a stacked bar chart and deliberately not a shared y-axis:
+    cache reads exceed every other class by two orders of magnitude, so stacking
+    them leaves the other four invisible. Each panel therefore carries its own
+    scale, and the unit is printed per panel - which means panel heights are NOT
+    comparable with each other.
+    """
     rows = read_csv("f1_tokens_by_phase.csv")
     if not rows:
         return None
@@ -157,42 +165,68 @@ def fig_tokens_by_phase():
         # output_tokens includes thinking; show them as separate segments.
         totals[phase]["output_tokens"] -= number(row, "thinking_tokens")
 
-    fig, ax = plt.subplots(figsize=(6.2, 3.6))
+    def unit_of(peak):
+        """Return the divisor and the unit word for a panel's peak value."""
+        if peak >= 1e6:
+            return 1e6, "millions"
+        if peak >= 1e3:
+            return 1e3, "thousands"
+        return 1.0, "tokens"
+
+    short = {
+        "A_context_warmup": "A",
+        "B_core_implementation": "B",
+        "C_test_improve_tutorial": "C",
+        "unattributed": "unattr.",
+    }
+
+    fig, axes = plt.subplots(1, len(classes), figsize=(12.0, 3.3))
     x = range(len(phases))
-    bottom = [0.0] * len(phases)
-    for index, (key, label) in enumerate(classes):
-        values = [totals[p][key] / 1e6 for p in phases]
-        ax.bar(
+    for axis, (key, label) in zip(axes, classes):
+        values = [totals[phase][key] for phase in phases]
+        divisor, unit = unit_of(max(values) if values else 0.0)
+        axis.bar(
             x,
-            values,
-            bottom=bottom,
-            width=0.6,
-            label=label,
-            color=SERIES[index],
+            [value / divisor for value in values],
+            width=0.68,
+            color=[SERIES[index % len(SERIES)] for index in range(len(phases))],
             edgecolor=SURFACE,
-            linewidth=1.5,
+            linewidth=1.0,
         )
-        bottom = [b + v for b, v in zip(bottom, values)]
-    for index, phase in enumerate(phases):
-        ax.text(
-            index,
-            bottom[index],
-            f"  n={calls[phase]} calls",
-            ha="center",
-            va="bottom",
-            fontsize=7.5,
-            color=TEXT_SECONDARY,
+        axis.set_title(label, fontsize=9, pad=6)
+        axis.set_ylabel(unit, fontsize=8)
+        axis.set_xticks(list(x))
+        axis.set_xticklabels(
+            [short.get(phase, phase) for phase in phases], fontsize=8
         )
-    ax.set_xticks(list(x))
-    ax.set_xticklabels([PHASE_LABEL.get(p, p) for p in phases])
-    ax.set_ylabel("tokens (millions)")
-    ax.set_title(
-        "Token usage by phase (per-call records; a lower bound - see cost.json)",
-        fontsize=9.5,
-        pad=10,
+        axis.tick_params(axis="y", labelsize=7.5)
+        peak = max(values) / divisor if values else 1.0
+        axis.set_ylim(0, peak * 1.15 if peak else 1)
+
+    handles = [
+        matplotlib.patches.Patch(
+            facecolor=SERIES[index % len(SERIES)],
+            label="{}  (n={} calls)".format(
+                PHASE_LABEL.get(phase, phase).replace("\n", " "), calls[phase]
+            ),
+        )
+        for index, phase in enumerate(phases)
+    ]
+    fig.legend(
+        handles=handles,
+        ncol=len(phases),
+        fontsize=8,
+        loc="lower center",
+        bbox_to_anchor=(0.5, -0.09),
+        frameon=False,
     )
-    ax.legend(ncol=2, fontsize=8, loc="upper left")
-    ax.set_ylim(0, max(bottom) * 1.28 if any(bottom) else 1)
+    fig.suptitle(
+        "Token usage by phase, one scale per class "
+        "(per-call records; a lower bound - see cost.json)",
+        fontsize=9.5,
+        y=1.02,
+    )
+    fig.tight_layout()
     return save(fig, "f1_tokens_by_phase") and "f1_tokens_by_phase"
 
 

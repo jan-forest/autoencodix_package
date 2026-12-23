@@ -288,6 +288,186 @@ class Pertubix(BasePipeline):
             columns=[f"L{i}" for i in range(self.config.latent_dim)],
         )
 
+    @staticmethod
+    def _split_names(split: str) -> List[str]:
+        """Expand a split argument into the splits to concatenate.
+
+        Args:
+            split: "train", "valid", "test", or "all" for every cell.
+
+        Returns:
+            The split names in a fixed order.
+        """
+        if split == "all":
+            return ["train", "valid", "test"]
+        return [split]
+
+    def latent_components(
+        self, split: str = "test", use_mean: bool = True
+    ) -> Dict[str, pd.DataFrame]:
+        """Return the additive parts the composed latent space is built from.
+
+        The model composes ``z_total = z_basal + V_pert + sum_j V_cov_j``. This
+        returns, in plotting order, the basal state, the basal state plus each
+        single embedding, and the total:
+
+        ``{"z basal": ..., "z basal + <perturbation>": ...,
+        "z basal + <covariate>": ..., "z total": ...}``
+
+        Each middle entry isolates one embedding's effect: it replicates the
+        basal cloud once per level of that factor and shifts the copies apart.
+        The embeddings alone are available from
+        :meth:`perturbation_embeddings` and :meth:`covariate_embeddings`.
+
+        Args:
+            split: "train", "valid", "test", or "all" for every cell.
+            use_mean: Use the posterior mean rather than a sample from it; see
+                :meth:`get_latent_space`.
+
+        Returns:
+            Ordered dictionary of DataFrames of shape (n_samples, latent_dim),
+            all sharing the same sample-id index.
+
+        Raises:
+            ValueError: If the split is unknown or no model has been trained.
+        """
+        model = self._require_model()
+        device = next(model.parameters()).device
+        dtype = next(model.parameters()).dtype
+        model.eval()
+
+        basal_chunks: List[np.ndarray] = []
+        pert_chunks: List[np.ndarray] = []
+        cov_chunks: Dict[str, List[np.ndarray]] = {
+            column: [] for column in (model.cov_levels or {})
+        }
+        index: List[Any] = []
+
+        with torch.no_grad():
+            for name in self._split_names(split):
+                dataset = self._get_split_dataset(name)
+                for features, sample_ids in self._dense_batches(
+                    dataset, self.config.batch_size
+                ):
+                    features = features.to(device=device, dtype=dtype)
+                    basal_chunks.append(
+                        model.get_basal_latent(features, use_mean=use_mean)
+                        .cpu()
+                        .numpy()
+                    )
+                    index.extend(sample_ids)
+                    pert_index, cov_index, _ = self._conditioning_for(
+                        dataset, sample_ids, device
+                    )
+                    if pert_index is not None and model.pert_embedding is not None:
+                        table = model.effective_pert_embedding()
+                        pert_chunks.append(table[pert_index].cpu().numpy())
+                    for column, indices in (cov_index or {}).items():
+                        table = model.cov_embeddings[column]
+                        cov_chunks[column].append(table[indices].cpu().numpy())
+
+        columns = [f"L{i}" for i in range(self.config.latent_dim)]
+
+        def _frame(values: np.ndarray) -> pd.DataFrame:
+            return pd.DataFrame(values, index=index, columns=columns)
+
+        basal = np.concatenate(basal_chunks, axis=0)
+        components: Dict[str, pd.DataFrame] = {"z basal": _frame(basal)}
+        total = basal.copy()
+        if pert_chunks:
+            contribution = np.concatenate(pert_chunks, axis=0)
+            components[f"z basal + {self.config.perturbation_param}"] = _frame(
+                basal + contribution
+            )
+            total = total + contribution
+        for column, chunks in cov_chunks.items():
+            if not chunks:
+                continue
+            contribution = np.concatenate(chunks, axis=0)
+            components[f"z basal + {column}"] = _frame(basal + contribution)
+            total = total + contribution
+        components["z total"] = _frame(total)
+        return components
+
+    def annotations(
+        self, split: str = "test", columns: Optional[List[str]] = None
+    ) -> pd.DataFrame:
+        """Return the metadata of one or more splits.
+
+        Args:
+            split: "train", "valid", "test", or "all" for every cell.
+            columns: Columns to keep; None keeps the perturbation and the
+                covariates, which is what the latent space plots colour by.
+
+        Returns:
+            DataFrame indexed by sample id.
+
+        Raises:
+            ValueError: If a dataset carries no metadata, or a column is absent.
+        """
+        frames = []
+        for name in self._split_names(split):
+            dataset = self._get_split_dataset(name)
+            metadata = resolve_metadata(getattr(dataset, "metadata", None))
+            if metadata is None:
+                raise ValueError(
+                    f"The {name} dataset carries no metadata, so its cells have "
+                    "no annotations to return."
+                )
+            frames.append(metadata.loc[list(dataset.sample_ids)])
+        table = pd.concat(frames)
+        if columns is None:
+            columns = [self.config.perturbation_param] + list(
+                self.config.covariate_params or []
+            )
+        missing = [column for column in columns if column not in table.columns]
+        if missing:
+            raise ValueError(
+                f"Columns {missing} are not in the metadata. Available: "
+                f"{list(table.columns)}"
+            )
+        return table[columns]
+
+    def show_latent_components(
+        self,
+        split: str = "test",
+        color_by: Optional[List[str]] = None,
+        use_mean: bool = True,
+        max_levels: int = 12,
+        point_size: float = 4.0,
+        seed: Optional[int] = 7,
+    ):
+        """Plot one UMAP panel per additive latent component.
+
+        Convenience wrapper that gathers :meth:`latent_components` and
+        :meth:`annotations` and hands them to
+        :meth:`autoencodix.visualize.PertubixVisualizer.show_latent_components`.
+
+        Args:
+            split: "train", "valid", "test", or "all" for every cell.
+            color_by: Metadata columns to use as the figure's rows; None uses
+                the perturbation and the covariates.
+            use_mean: Use the posterior mean rather than a sample from it.
+            max_levels: Annotation columns with more levels than this are
+                dropped as colourings.
+            point_size: Scatter marker size.
+            seed: UMAP random state, so the figure is reproducible.
+
+        Returns:
+            The created matplotlib figure, also stored in the visualizer's
+            ``plots["Latent-Components"]``.
+        """
+        components = self.latent_components(split=split, use_mean=use_mean)
+        labels = self.annotations(split=split, columns=color_by)
+        labels = labels.reindex(next(iter(components.values())).index)
+        return self.visualizer.show_latent_components(
+            components=components,
+            labels=labels,
+            max_levels=max_levels,
+            point_size=point_size,
+            seed=seed,
+        )
+
     def counterfactual(
         self,
         target_perturbation: str,

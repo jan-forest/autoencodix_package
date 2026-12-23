@@ -1,0 +1,303 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1140" viewBox="0 0 1480 1140" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6b6b"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrowWire" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#257de0"/>
+    </marker>
+  </defs>
+
+  <rect width="1480" height="1140" fill="#ffffff"/>
+
+  <text x="40" y="44" font-size="23" font-weight="650" fill="#191919">How Pertubix is built: new code, inherited code, reused framework</text>
+  <text x="40" y="68" font-size="13.5" fill="#666666">Arrows point from child to parent (&#8593; "inherits from"). Every Pertubix class extends the nearest existing class rather than a base class, so only the CPA-specific behaviour is new.</text>
+
+  <!-- ===================== LEGEND ===================== -->
+  <g font-size="12.5">
+    <rect x="40" y="88" width="1400" height="46" rx="6" fill="#fafafa" stroke="#e6e6e6"/>
+
+    <rect x="56" y="102" width="17" height="17" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+    <text x="81" y="115" fill="#424242">new file, written for Pertubix</text>
+
+    <rect x="286" y="102" width="17" height="17" rx="3" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+    <text x="311" y="115" fill="#424242">existing file, shared logic changed (the only one)</text>
+
+    <rect x="626" y="102" width="17" height="17" rx="3" fill="#fff8e1" stroke="#f9a825" stroke-width="1.6"/>
+    <text x="651" y="115" fill="#424242">existing file, one export line added</text>
+
+    <rect x="906" y="102" width="17" height="17" rx="3" fill="#f5f5f5" stroke="#9e9e9e" stroke-width="1.6"/>
+    <text x="931" y="115" fill="#424242">existing framework, reused untouched</text>
+
+    <line x1="1180" y1="111" x2="1220" y2="111" stroke="#257de0" stroke-width="2" marker-end="url(#arrowWire)"/>
+    <text x="1228" y="115" fill="#424242">wired in as a type</text>
+  </g>
+
+  <!-- ===================== COLUMN HEADERS ===================== -->
+  <g font-size="12" font-weight="650" fill="#888888" letter-spacing="0.8">
+    <text x="40"   y="168">CONFIG</text>
+    <text x="275"  y="168">ARCHITECTURE</text>
+    <text x="510"  y="168">LOSS</text>
+    <text x="745"  y="168">TRAINER</text>
+    <text x="980"  y="168">PIPELINE</text>
+    <text x="1215" y="168">VISUALIZER</text>
+  </g>
+
+  <!-- ===================== ROW 1: framework base classes ===================== -->
+  <g font-size="13">
+    <rect x="40"   y="182" width="220" height="52" rx="7" fill="#f5f5f5" stroke="#9e9e9e" stroke-width="1.5"/>
+    <text x="150"  y="203" text-anchor="middle" font-size="13.5" font-weight="650" fill="#424242">DefaultConfig</text>
+    <text x="150"  y="221" text-anchor="middle" font-size="11" fill="#777777">configs/default_config.py</text>
+
+    <rect x="275"  y="182" width="220" height="52" rx="7" fill="#f5f5f5" stroke="#9e9e9e" stroke-width="1.5"/>
+    <text x="385"  y="203" text-anchor="middle" font-size="13.5" font-weight="650" fill="#424242">BaseAutoencoder</text>
+    <text x="385"  y="221" text-anchor="middle" font-size="11" fill="#777777">base/_base_autoencoder.py</text>
+
+    <rect x="510"  y="182" width="220" height="52" rx="7" fill="#f5f5f5" stroke="#9e9e9e" stroke-width="1.5"/>
+    <text x="620"  y="203" text-anchor="middle" font-size="13.5" font-weight="650" fill="#424242">BaseLoss</text>
+    <text x="620"  y="221" text-anchor="middle" font-size="11" fill="#777777">base/_base_loss.py</text>
+
+    <rect x="745"  y="182" width="220" height="52" rx="7" fill="#f5f5f5" stroke="#9e9e9e" stroke-width="1.5"/>
+    <text x="855"  y="203" text-anchor="middle" font-size="13.5" font-weight="650" fill="#424242">BaseTrainer</text>
+    <text x="855"  y="221" text-anchor="middle" font-size="11" fill="#777777">base/_base_trainer.py</text>
+
+    <rect x="980"  y="182" width="220" height="52" rx="7" fill="#f5f5f5" stroke="#9e9e9e" stroke-width="1.5"/>
+    <text x="1090" y="203" text-anchor="middle" font-size="13.5" font-weight="650" fill="#424242">BasePipeline</text>
+    <text x="1090" y="221" text-anchor="middle" font-size="11" fill="#777777">base/_base_pipeline.py</text>
+
+    <rect x="1215" y="182" width="220" height="52" rx="7" fill="#f5f5f5" stroke="#9e9e9e" stroke-width="1.5"/>
+    <text x="1325" y="203" text-anchor="middle" font-size="13.5" font-weight="650" fill="#424242">BaseVisualizer</text>
+    <text x="1325" y="221" text-anchor="middle" font-size="11" fill="#777777">base/_base_visualizer.py</text>
+  </g>
+
+  <!-- ===================== ROW 2: the Varix / General layer ===================== -->
+  <g font-size="13">
+    <rect x="40"   y="296" width="220" height="52" rx="7" fill="#f5f5f5" stroke="#9e9e9e" stroke-width="1.5"/>
+    <text x="150"  y="317" text-anchor="middle" font-size="13.5" font-weight="650" fill="#424242">VarixConfig</text>
+    <text x="150"  y="335" text-anchor="middle" font-size="11" fill="#777777">beta, anneal_function, &#8230;</text>
+
+    <rect x="275"  y="296" width="220" height="52" rx="7" fill="#f5f5f5" stroke="#9e9e9e" stroke-width="1.5"/>
+    <text x="385"  y="317" text-anchor="middle" font-size="13.5" font-weight="650" fill="#424242">VarixArchitecture</text>
+    <text x="385"  y="335" text-anchor="middle" font-size="11" fill="#777777">encode / reparameterize / decode</text>
+
+    <rect x="510"  y="296" width="220" height="52" rx="7" fill="#f5f5f5" stroke="#9e9e9e" stroke-width="1.5"/>
+    <text x="620"  y="317" text-anchor="middle" font-size="13.5" font-weight="650" fill="#424242">VarixLoss</text>
+    <text x="620"  y="335" text-anchor="middle" font-size="11" fill="#777777">recon_loss + &#946;&#183;var_loss</text>
+
+    <!-- the one modified shared file -->
+    <rect x="745"  y="296" width="220" height="52" rx="7" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+    <text x="855"  y="316" text-anchor="middle" font-size="13.5" font-weight="650" fill="#b71c1c">GeneralTrainer</text>
+    <text x="855"  y="334" text-anchor="middle" font-size="11" fill="#c62828">+2 no-op hooks  (+42 / &#8722;3 lines)</text>
+
+    <rect x="980"  y="296" width="162" height="52" rx="7" fill="#f5f5f5" stroke="#9e9e9e" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="1061" y="317" text-anchor="middle" font-size="13" font-weight="650" fill="#8a8a8a">Varix  (sibling)</text>
+    <text x="1061" y="335" text-anchor="middle" font-size="10.5" fill="#9e9e9e">not a parent &#8212; §6.3 baseline</text>
+
+    <rect x="1215" y="296" width="220" height="52" rx="7" fill="#f5f5f5" stroke="#9e9e9e" stroke-width="1.5"/>
+    <text x="1325" y="317" text-anchor="middle" font-size="13.5" font-weight="650" fill="#424242">GeneralVisualizer</text>
+    <text x="1325" y="335" text-anchor="middle" font-size="11" fill="#777777">show_loss, show_result, &#8230;</text>
+  </g>
+
+  <!-- ===================== ROW 3: the new Pertubix layer ===================== -->
+  <g font-size="13">
+    <rect x="40"   y="420" width="220" height="92" rx="7" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+    <text x="150"  y="441" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b5e20">PertubixConfig</text>
+    <text x="150"  y="459" text-anchor="middle" font-size="10.5" fill="#2e7d32">pertubix_config.py &#183; 175 L</text>
+    <line x1="56" y1="468" x2="244" y2="468" stroke="#a5d6a7"/>
+    <text x="56"   y="483" font-size="10.5" fill="#33691e">perturbation_param, control_level,</text>
+    <text x="56"   y="496" font-size="10.5" fill="#33691e">covariate_params, lambda_adv_*,</text>
+    <text x="56"   y="509" font-size="10.5" fill="#33691e">adv_gradient_penalty, is_degenerate</text>
+
+    <rect x="275"  y="420" width="220" height="92" rx="7" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+    <text x="385"  y="441" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b5e20">PertubixArchitecture</text>
+    <text x="385"  y="459" text-anchor="middle" font-size="10.5" fill="#2e7d32">_pertubix_architecture.py &#183; 322 L</text>
+    <line x1="291" y1="468" x2="479" y2="468" stroke="#a5d6a7"/>
+    <text x="291"  y="483" font-size="10.5" fill="#33691e">pert_embedding (control row = 0),</text>
+    <text x="291"  y="496" font-size="10.5" fill="#33691e">cov_embeddings, _compose(),</text>
+    <text x="291"  y="509" font-size="10.5" fill="#33691e">get_basal_latent(), counterfactual()</text>
+
+    <rect x="510"  y="420" width="220" height="92" rx="7" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+    <text x="620"  y="441" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b5e20">PertubixLoss</text>
+    <text x="620"  y="459" text-anchor="middle" font-size="10.5" fill="#2e7d32">pertubix_loss.py &#183; 320 L</text>
+    <line x1="526" y1="468" x2="714" y2="468" stroke="#a5d6a7"/>
+    <text x="526"  y="483" font-size="10.5" fill="#33691e">owns the discriminators,</text>
+    <text x="526"  y="496" font-size="10.5" fill="#33691e">adversarial_objective(), R1 penalty,</text>
+    <text x="526"  y="509" font-size="10.5" fill="#33691e">build_discriminators()</text>
+
+    <rect x="745"  y="420" width="220" height="92" rx="7" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+    <text x="855"  y="441" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b5e20">PertubixTrainer</text>
+    <text x="855"  y="459" text-anchor="middle" font-size="10.5" fill="#2e7d32">_pertubix_trainer.py &#183; 463 L</text>
+    <line x1="761" y1="468" x2="949" y2="468" stroke="#a5d6a7"/>
+    <text x="761"  y="483" font-size="10.5" fill="#33691e">overrides both hooks, 2nd optimiser,</text>
+    <text x="761"  y="496" font-size="10.5" fill="#33691e">level vocabularies, conditioning,</text>
+    <text x="761"  y="509" font-size="10.5" fill="#33691e">purge()</text>
+
+    <rect x="980"  y="420" width="220" height="92" rx="7" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+    <text x="1090" y="441" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b5e20">Pertubix</text>
+    <text x="1090" y="459" text-anchor="middle" font-size="10.5" fill="#2e7d32">pertubix.py &#183; 443 L</text>
+    <line x1="996" y1="468" x2="1184" y2="468" stroke="#a5d6a7"/>
+    <text x="996"  y="483" font-size="10.5" fill="#33691e">inherits preprocess/fit/predict/</text>
+    <text x="996"  y="496" font-size="10.5" fill="#33691e">evaluate/save/load unchanged; adds</text>
+    <text x="996"  y="509" font-size="10.5" fill="#33691e">get_latent_space(), counterfactual()</text>
+
+    <rect x="1215" y="420" width="220" height="92" rx="7" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+    <text x="1325" y="441" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b5e20">PertubixVisualizer</text>
+    <text x="1325" y="459" text-anchor="middle" font-size="10.5" fill="#2e7d32">_pertubix_visualizer.py &#183; 172 L</text>
+    <line x1="1231" y1="468" x2="1419" y2="468" stroke="#a5d6a7"/>
+    <text x="1231" y="483" font-size="10.5" fill="#33691e">show_basal_vs_composed(),</text>
+    <text x="1231" y="496" font-size="10.5" fill="#33691e">show_counterfactual_shift(),</text>
+    <text x="1231" y="509" font-size="10.5" fill="#33691e">|adv losses| in the loss plot</text>
+  </g>
+
+  <!-- ===================== INHERITANCE ARROWS ===================== -->
+  <g stroke="#2e7d32" stroke-width="2" fill="none" marker-end="url(#arrowGreen)">
+    <line x1="150"  y1="420" x2="150"  y2="350"/>
+    <line x1="385"  y1="420" x2="385"  y2="350"/>
+    <line x1="620"  y1="420" x2="620"  y2="350"/>
+    <line x1="855"  y1="420" x2="855"  y2="350"/>
+    <line x1="1325" y1="420" x2="1325" y2="350"/>
+  </g>
+  <!-- pipeline skips the Varix level -->
+  <path d="M 1090 420 L 1090 390 L 1176 390 L 1176 258 L 1090 258 L 1090 236"
+        stroke="#2e7d32" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+
+  <g stroke="#9e9e9e" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+    <line x1="150"  y1="296" x2="150"  y2="236"/>
+    <line x1="385"  y1="296" x2="385"  y2="236"/>
+    <line x1="620"  y1="296" x2="620"  y2="236"/>
+    <line x1="855"  y1="296" x2="855"  y2="236"/>
+    <line x1="1325" y1="296" x2="1325" y2="236"/>
+  </g>
+
+  <g font-size="10.5" fill="#2e7d32" font-style="italic">
+    <text x="158" y="382">extends</text>
+    <text x="393" y="382">extends</text>
+    <text x="628" y="382">extends</text>
+    <text x="863" y="382">extends</text>
+    <text x="1333" y="382">extends</text>
+    <text x="1183" y="332">extends</text>
+  </g>
+
+  <!-- ===================== THE HOOK MECHANISM ===================== -->
+  <rect x="40" y="556" width="690" height="208" rx="8" fill="#fff5f5" stroke="#c62828" stroke-width="1.6"/>
+  <text x="60" y="582" font-size="14.5" font-weight="650" fill="#b71c1c">The one change to shared logic: two no-op hooks in GeneralTrainer</text>
+  <text x="60" y="604" font-size="12" fill="#5f5f5f">Modelled on the existing <tspan font-family="monospace" font-size="11.5">supervisix_*_hook</tspan> / <tspan font-family="monospace" font-size="11.5">maskix_hook</tspan> precedent. Both defaults preserve</text>
+  <text x="60" y="621" font-size="12" fill="#5f5f5f">behaviour exactly, which the unchanged 420 pre-existing tests confirm.</text>
+
+  <rect x="60" y="636" width="310" height="52" rx="6" fill="#ffffff" stroke="#e0b4b4"/>
+  <text x="72" y="655" font-size="11.5" font-family="monospace" fill="#b71c1c">pertubix_forward_hook(model, x, ids, split)</text>
+  <text x="72" y="671" font-size="10.5" fill="#777777">default: <tspan font-family="monospace">return model(x)</tspan></text>
+  <text x="72" y="683" font-size="10.5" fill="#777777">override: set per-cell conditioning first</text>
+
+  <rect x="400" y="636" width="310" height="52" rx="6" fill="#ffffff" stroke="#e0b4b4"/>
+  <text x="412" y="655" font-size="11.5" font-family="monospace" fill="#b71c1c">pertubix_adv_hook(out, ids, epoch)</text>
+  <text x="412" y="671" font-size="10.5" fill="#777777">default: <tspan font-family="monospace">pass</tspan></text>
+  <text x="412" y="683" font-size="10.5" fill="#777777">override: discriminator step on detached z</text>
+
+  <text x="60" y="712" font-size="11.5" fill="#5f5f5f">Why two: the conditioning of a batch is only knowable from <tspan font-family="monospace" font-size="11">sample_ids</tspan>, which the base trainer does</text>
+  <text x="60" y="728" font-size="11.5" fill="#5f5f5f">not pass to the model; and the adversarial update must happen once per batch, after the autoencoder step.</text>
+  <text x="60" y="750" font-size="11.5" fill="#b71c1c">Everything else outside the six new files is export-only.</text>
+
+  <!-- ===================== REUSED UNTOUCHED ===================== -->
+  <rect x="750" y="556" width="690" height="208" rx="8" fill="#fafafa" stroke="#bdbdbd" stroke-width="1.6"/>
+  <text x="770" y="582" font-size="14.5" font-weight="650" fill="#424242">Reused untouched &#8212; wired in as types, never subclassed</text>
+  <text x="770" y="604" font-size="12" fill="#666666">A pipeline wires together <tspan font-style="italic">classes</tspan>; <tspan font-family="monospace" font-size="11.5">BasePipeline</tspan> instantiates them. Pertubix passes the</text>
+  <text x="770" y="621" font-size="12" fill="#666666">stock implementations for everything that is not CPA-specific:</text>
+
+  <g font-size="11.5">
+    <rect x="770" y="636" width="200" height="28" rx="5" fill="#ffffff" stroke="#cfcfcf"/>
+    <text x="870" y="654" text-anchor="middle" font-family="monospace" font-size="11" fill="#424242">GeneralPreprocessor</text>
+    <rect x="982" y="636" width="200" height="28" rx="5" fill="#ffffff" stroke="#cfcfcf"/>
+    <text x="1082" y="654" text-anchor="middle" font-family="monospace" font-size="11" fill="#424242">NumericDataset</text>
+    <rect x="1194" y="636" width="226" height="28" rx="5" fill="#ffffff" stroke="#cfcfcf"/>
+    <text x="1307" y="654" text-anchor="middle" font-family="monospace" font-size="11" fill="#424242">DataSplitter / DataPackage</text>
+
+    <rect x="770" y="672" width="200" height="28" rx="5" fill="#ffffff" stroke="#cfcfcf"/>
+    <text x="870" y="690" text-anchor="middle" font-family="monospace" font-size="11" fill="#424242">GeneralEvaluator</text>
+    <rect x="982" y="672" width="200" height="28" rx="5" fill="#ffffff" stroke="#cfcfcf"/>
+    <text x="1082" y="690" text-anchor="middle" font-family="monospace" font-size="11" fill="#424242">Result / LossRegistry</text>
+    <rect x="1194" y="672" width="226" height="28" rx="5" fill="#ffffff" stroke="#cfcfcf"/>
+    <text x="1307" y="690" text-anchor="middle" font-family="monospace" font-size="11" fill="#424242">ModelOutput</text>
+
+    <rect x="770" y="708" width="200" height="28" rx="5" fill="#ffffff" stroke="#cfcfcf"/>
+    <text x="870" y="726" text-anchor="middle" font-family="monospace" font-size="11" fill="#424242">Classifier</text>
+    <rect x="982" y="708" width="200" height="28" rx="5" fill="#ffffff" stroke="#cfcfcf"/>
+    <text x="1082" y="726" text-anchor="middle" font-family="monospace" font-size="11" fill="#424242">Lightning Fabric</text>
+    <rect x="1194" y="708" width="226" height="28" rx="5" fill="#ffffff" stroke="#cfcfcf"/>
+    <text x="1307" y="726" text-anchor="middle" font-family="monospace" font-size="11" fill="#424242">save() / load() / explain()</text>
+  </g>
+  <text x="770" y="754" font-size="11" fill="#8a8a8a"><tspan font-family="monospace" font-size="10.5">Classifier</tspan> is the existing discriminator network, reused verbatim as the adversary.</text>
+
+  <!-- ===================== WIRING ARROWS from pipeline to parts ===================== -->
+  <g stroke="#257de0" stroke-width="1.5" fill="none" stroke-dasharray="4 3" marker-end="url(#arrowWire)" opacity="0.85">
+    <path d="M 1000 512 L 1000 532 L 160 532 L 160 522"/>
+    <path d="M 1020 512 L 1020 527 L 395 527 L 395 522"/>
+    <path d="M 1040 512 L 1040 522 L 630 522 L 630 518"/>
+    <path d="M 1060 512 L 1060 518 L 865 518 L 865 516"/>
+    <path d="M 1140 512 L 1140 518 L 1315 518 L 1315 516"/>
+  </g>
+  <text x="1430" y="543" text-anchor="end" font-size="10.5" font-style="italic" fill="#257de0">Pertubix.__init__ passes these as model_type= / loss_type= / trainer_type= / visualizer= defaults</text>
+
+  <!-- ===================== TESTS + ARTEFACTS ===================== -->
+  <rect x="40" y="788" width="690" height="150" rx="8" fill="#f1f8f3" stroke="#2e7d32" stroke-width="1.4"/>
+  <text x="60" y="814" font-size="14.5" font-weight="650" fill="#1b5e20">New tests (nothing existing was edited)</text>
+  <rect x="60" y="828" width="310" height="44" rx="6" fill="#ffffff" stroke="#b7ddb9"/>
+  <text x="72" y="846" font-size="11.5" font-family="monospace" fill="#2e7d32">tests/test_pertubix.py</text>
+  <text x="72" y="863" font-size="10.5" fill="#777777">531 L &#183; 33 tests &#183; behaviour</text>
+  <rect x="400" y="828" width="310" height="44" rx="6" fill="#ffffff" stroke="#b7ddb9"/>
+  <text x="412" y="846" font-size="11.5" font-family="monospace" fill="#2e7d32">tests/test_pertubix_equivalence.py</text>
+  <text x="412" y="863" font-size="10.5" fill="#777777">289 L &#183; 14 tests &#183; &#167;6.3 tiers 1 &amp; 2</text>
+  <text x="60" y="896" font-size="11.5" fill="#5f5f5f">The equivalence tests are the load-bearing ones: with embeddings and adversarial weights off,</text>
+  <text x="60" y="912" font-size="11.5" fill="#5f5f5f">Pertubix must have the same parameter names, count and module graph as Varix, and must agree</text>
+  <text x="60" y="928" font-size="11.5" fill="#5f5f5f">with it term by term on one batch and after one optimiser step.</text>
+
+  <rect x="750" y="788" width="690" height="150" rx="8" fill="#fffdf4" stroke="#f9a825" stroke-width="1.4"/>
+  <text x="770" y="814" font-size="14.5" font-weight="650" fill="#8d6e00">Touched for one line each (exports and nav)</text>
+  <g font-size="11" font-family="monospace" fill="#7a6000">
+    <text x="770" y="838">src/autoencodix/__init__.py</text>
+    <text x="1130" y="838">+ Pertubix</text>
+    <text x="770" y="856">configs/__init__.py</text>
+    <text x="1130" y="856">+ PertubixConfig</text>
+    <text x="770" y="874">modeling/__init__.py &#183; utils/_losses.py</text>
+    <text x="1130" y="874">+ Architecture, + Loss</text>
+    <text x="770" y="892">trainers/__init__.py &#183; visualize/__init__.py</text>
+    <text x="1130" y="892">+ Trainer, + Visualizer</text>
+    <text x="770" y="910">mkdocs.yml &#183; docs/api/pertubix.md &#183; README.md</text>
+    <text x="1130" y="910">nav, stub, one row</text>
+  </g>
+  <text x="770" y="930" font-size="11" fill="#8a8a8a">No protected file changed; no existing test edited; no new dependency.</text>
+
+  <!-- ===================== THE FOUR CPA ELEMENTS ===================== -->
+  <rect x="40" y="962" width="1400" height="140" rx="8" fill="#f7f9fc" stroke="#c9d6e8" stroke-width="1.4"/>
+  <text x="60" y="988" font-size="14.5" font-weight="650" fill="#1f3a5f">Where each of the four required CPA elements lives</text>
+
+  <g font-size="11.5">
+    <rect x="60" y="1002" width="330" height="80" rx="6" fill="#ffffff" stroke="#d6e0ee"/>
+    <text x="74" y="1022" font-size="12.5" font-weight="650" fill="#1f3a5f">1 &#183; basal latent, label-free</text>
+    
+    <text x="74" y="1041" font-size="10.5" font-family="monospace" fill="#55697f">PertubixArchitecture.get_basal_latent</text>
+    <text x="74" y="1057" font-size="10.5" font-family="monospace" fill="#55697f">additional_info["z_basal"]</text>
+    <text x="74" y="1074" font-size="10.5" fill="#8a8a8a">encoder reused from Varix, unchanged</text>
+
+    <rect x="404" y="1002" width="330" height="80" rx="6" fill="#ffffff" stroke="#d6e0ee"/>
+    <text x="418" y="1022" font-size="12.5" font-weight="650" fill="#1f3a5f">2 &#183; additive embeddings</text>
+    <text x="418" y="1041" font-size="10.5" font-family="monospace" fill="#55697f">pert_embedding &#183; cov_embeddings</text>
+    <text x="418" y="1057" font-size="10.5" font-family="monospace" fill="#55697f">_compose(z_basal)</text>
+    <text x="418" y="1074" font-size="10.5" fill="#8a8a8a">control row masked to exactly zero</text>
+
+    <rect x="748" y="1002" width="330" height="80" rx="6" fill="#ffffff" stroke="#d6e0ee"/>
+    <text x="762" y="1022" font-size="12.5" font-weight="650" fill="#1f3a5f">3 &#183; adversarial discriminators</text>
+    <text x="762" y="1041" font-size="10.5" font-family="monospace" fill="#55697f">PertubixLoss.adversarial_objective</text>
+    <text x="762" y="1057" font-size="10.5" font-family="monospace" fill="#55697f">PertubixTrainer.pertubix_adv_hook</text>
+    <text x="762" y="1074" font-size="10.5" fill="#8a8a8a">own AdamW, kept out of the AE optimiser</text>
+
+    <rect x="1092" y="1002" width="330" height="80" rx="6" fill="#ffffff" stroke="#d6e0ee"/>
+    <text x="1106" y="1022" font-size="12.5" font-weight="650" fill="#1f3a5f">4 &#183; counterfactual decoding</text>
+    <text x="1106" y="1041" font-size="10.5" font-family="monospace" fill="#55697f">PertubixArchitecture.counterfactual</text>
+    <text x="1106" y="1057" font-size="10.5" font-family="monospace" fill="#55697f">Pertubix.counterfactual()</text>
+    <text x="1106" y="1074" font-size="10.5" fill="#8a8a8a">decoder reused from Varix, unchanged</text>
+  </g>
+</svg>

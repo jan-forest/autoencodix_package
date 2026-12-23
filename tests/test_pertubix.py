@@ -205,6 +205,55 @@ class TestPertubixPipeline:
         with pytest.raises(ValueError, match="basal"):
             trained_pertubix.get_latent_space(kind="nonsense")
 
+    def test_latent_components_sum_to_the_composed_latent(self, trained_pertubix):
+        components = trained_pertubix.latent_components(split="test")
+        assert list(components) == [
+            "z basal",
+            f"z basal + {PERT}",
+            f"z basal + {COV}",
+            f"z basal + {BATCH}",
+            "z total",
+        ]
+        basal = components["z basal"].to_numpy()
+        rebuilt = basal.copy()
+        for title, frame in components.items():
+            if title in ("z basal", "z total"):
+                continue
+            rebuilt = rebuilt + (frame.to_numpy() - basal)
+        np.testing.assert_allclose(
+            rebuilt, components["z total"].to_numpy(), rtol=1e-5, atol=1e-6
+        )
+        composed = trained_pertubix.get_latent_space(kind="composed", split="test")
+        np.testing.assert_allclose(
+            components["z total"].to_numpy(),
+            composed.loc[components["z total"].index].to_numpy(),
+            rtol=1e-5,
+            atol=1e-6,
+        )
+
+    def test_latent_components_over_all_splits_covers_every_cell(
+        self, trained_pertubix
+    ):
+        components = trained_pertubix.latent_components(split="all")
+        total = sum(
+            len(trained_pertubix._get_split_dataset(name).sample_ids)
+            for name in ("train", "valid", "test")
+        )
+        assert len(components["z total"]) == total
+
+    def test_annotations_default_to_the_perturbation_and_covariates(
+        self, trained_pertubix
+    ):
+        labels = trained_pertubix.annotations(split="test")
+        assert list(labels.columns) == [PERT, COV, BATCH]
+        assert list(labels.index) == list(
+            trained_pertubix.latent_components(split="test")["z basal"].index
+        )
+
+    def test_annotations_rejects_an_unknown_column(self, trained_pertubix):
+        with pytest.raises(ValueError, match="not in the metadata"):
+            trained_pertubix.annotations(split="test", columns=["nonsense"])
+
     def test_control_embedding_is_exactly_zero(self, trained_pertubix):
         embeddings = trained_pertubix.perturbation_embeddings()
         assert embeddings.index.tolist()[0] == CONTROL

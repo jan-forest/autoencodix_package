@@ -270,7 +270,8 @@ def general_params():
         drop_p=0.1,
         scaling="STANDARD",
         loss_reduction="sum",
-        epochs=40,
+        # epochs=40,  # the setting the feasibility experiment measured
+        epochs=200,  # longer run, to explore the behaviour of the implementation
         batch_size=128,
         learning_rate=0.001,
         beta=0.1,
@@ -297,9 +298,11 @@ pertubix_cfg = PertubixConfig(
     perturbation_param=pertubix_subset.PERT_COLUMN,
     control_level=pertubix_subset.CONTROL_LEVEL,
     covariate_params=[pertubix_subset.COV_COLUMN, pertubix_subset.BATCH_COLUMN],
-    lambda_adv_pert=10.0,
-    lambda_adv_cov=10.0,
-    adv_gradient_penalty=3.0,
+    # the feasibility experiment measured 10.0 / 10.0 / 3.0; doubled here to
+    # explore how the architecture behaves under heavier adversarial pressure
+    lambda_adv_pert=10.0 * 2,
+    lambda_adv_cov=10.0 * 2,
+    adv_gradient_penalty=3.0 * 2,
     lambda_embedding_reg=0.0,
     **general_params(),
 )
@@ -355,48 +358,70 @@ enter the objective with a negative sign.""",
     ),
     (
         MARKDOWN,
-        """## 4) The disentanglement: basal vs. composed latent space
+        """## 4) The disentanglement: taking the latent space apart
 
-This is the plot the whole architecture exists for. `get_latent_space()` returns
-either latent space:
+This is the plot the whole architecture exists for. The composed latent state is
+a **sum**,
 
-- `kind="basal"` — the encoder output alone. Coloured by the perturbation it
-  should look **mixed**: the adversarial discriminators have been pushing that
+$$ z_i = z^{\\mathrm{basal}}_i + V^{\\mathrm{pert}}_{p_i} + \\sum_j V^{\\mathrm{cov}_j}_{c_{ij}} $$
+
+so it can be plotted one addend at a time. `show_latent_components()` does
+exactly that: one UMAP panel for the basal state, one for the basal state plus
+each single embedding, and one for the total. Every row re-colours the *same*
+projections by one annotation.
+
+How to read it:
+
+- **z basal** — the encoder output alone. Coloured by the perturbation it should
+  look **mixed**: the adversarial discriminators have been pushing that
   information out of it.
-- `kind="composed"` — the basal state plus the additive embeddings, i.e. what
-  the decoder actually sees. Coloured by the perturbation it should **separate**,
-  because the perturbation embedding has been added back in.
+- **z basal + \\<factor\\>** — what that one embedding does on its own. Because the
+  model is additive, adding an embedding replicates the basal cloud once per
+  level of that factor and shifts the copies apart, so this panel isolates the
+  effect of a single factor.
+- **z total** — the basal state plus *all* embeddings, i.e. what the decoder
+  actually sees.
 
-Both panels use the posterior mean rather than a sample from it; the `Varix`
-encoder clamps `logvar` from below, so a sampled latent always carries noise of
-unit scale.""",
+The embeddings are **not** plotted on their own: an embedding takes only as many
+distinct values as its factor has levels, so its projection would be a handful of
+points carrying nothing beyond the embedding table. Use
+`perturbation_embeddings()` and `covariate_embeddings()` to look at those
+directly (section 6).
+
+Two conventions worth knowing. Every panel uses the posterior mean rather than a
+sample from it, because the `Varix` encoder clamps `logvar` from below and a
+sampled latent therefore always carries noise of unit scale. And each panel is
+projected independently, so positions compare *within* a panel, not between
+panels.""",
     ),
     (
         CODE,
-        """basal = pertubix.get_latent_space(kind="basal", split="test")
-composed = pertubix.get_latent_space(kind="composed", split="test")
-test_meta = pertubix.result.datasets.test.metadata
-
-_ = pertubix.visualizer.show_basal_vs_composed(
-    basal=basal,
-    composed=composed,
-    labels=test_meta[pertubix_subset.PERT_COLUMN],
-    label_name=pertubix_subset.PERT_COLUMN,
-    shared_projection=True,
-)""",
+        """pertubix.show_latent_components(split="all")""",
     ),
     (
         MARKDOWN,
-        "The same for the covariate, which has its own embeddings and its own "
-        "discriminator:",
+        """The rows are the perturbation and the covariates by default; pass `color_by=`
+to colour by any other metadata column, and `split=` to restrict the figure to
+one split. The pieces are available as plain DataFrames too, if you would rather
+plot them yourself:
+
+```python
+components = pertubix.latent_components(split="test")
+list(components)        # panel titles, in order
+components["z basal"]   # (n_cells, latent_dim), indexed by sample id
+```
+
+If you only care about one factor, `show_basal_vs_composed()` is the two-panel
+short form. With `shared_projection=True` both panels use the UMAP fitted on the
+composed space, so they are directly comparable:""",
     ),
     (
         CODE,
-        """_ = pertubix.visualizer.show_basal_vs_composed(
-    basal=basal,
-    composed=composed,
-    labels=test_meta[pertubix_subset.COV_COLUMN],
-    label_name=pertubix_subset.COV_COLUMN,
+        """pertubix.visualizer.show_basal_vs_composed(
+    basal=pertubix.get_latent_space(kind="basal", split="test"),
+    composed=pertubix.get_latent_space(kind="composed", split="test"),
+    labels=pertubix.annotations(split="test")[pertubix_subset.PERT_COLUMN],
+    label_name=pertubix_subset.PERT_COLUMN,
     shared_projection=True,
 )""",
     ),
@@ -482,7 +507,7 @@ print("mean absolute shift (scaled expression):",
     if "feature_name" in adata.var.columns
     else cf["shift"].columns
 )
-_ = pertubix.visualizer.show_counterfactual_shift(
+pertubix.visualizer.show_counterfactual_shift(
     cf["shift"], top_n=20, gene_names=list(gene_names)
 )""",
     ),

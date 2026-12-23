@@ -1,8 +1,8 @@
 {
  "schema_version": 2,
  "generated_by": "experiment_log-tools/collect/build_report.py",
- "generated_at": "2026-12-23T14:25:06.480Z",
- "git_head": "4f1515b1ae070120a0cbc13ce40c5df51b86da2e",
+ "generated_at": "2026-12-23T14:40:26.416Z",
+ "git_head": "b8fc6c125d51d9451955aa94ee4c135cef6306b0",
  "readme": "Every value carries source and method. 'estimated' is not a permitted source; a value that cannot be measured is 'unknown'. The three buckets agent / compute / data are reported separately and MUST NOT be summed: a background job's compute time overlaps the agent's own working time.",
  "environment": {
   "generated_at": "2026-12-23T11:39:24.246Z",
@@ -75,31 +75,97 @@
  },
  "tokens": {
   "totals_authoritative": {
-   "by_model": {},
-   "cost_usd": {
-    "value": null,
-    "source": "unknown",
-    "method": "no cost-state record in any session file"
+   "by_model": {
+    "claude-haiku-5-5": {
+     "inputTokens": 67611,
+     "outputTokens": 3085,
+     "thinkingTokens": 1931,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 0,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "webSearchRequests": 0
+    },
+    "claude-opus-5": {
+     "inputTokens": 3300,
+     "outputTokens": 297289,
+     "thinkingTokens": 75469,
+     "cacheReadInputTokens": 67900951,
+     "cacheCreationInputTokens": 607921,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 607921,
+     "webSearchRequests": 0
+    },
+    "claude-sonnet-5-5": {
+     "inputTokens": 14,
+     "outputTokens": 7108,
+     "thinkingTokens": 828,
+     "cacheReadInputTokens": 69766,
+     "cacheCreationInputTokens": 67603,
+     "cacheCreationEphemeral5mInputTokens": 67603,
+     "cacheCreationEphemeral1hInputTokens": 0,
+     "webSearchRequests": 0
+    }
    },
-   "n_cost_state_records": 0
+   "cost_usd": {
+    "value": 47.7338,
+    "source": "measured",
+    "method": "sum of cost-state.modelUsage[*].costUSD, written by Claude Code"
+   },
+   "n_cost_state_records": 1
   },
   "per_call_lower_bound": {
-   "input_tokens": 684,
-   "cache_creation_input_tokens": 602891,
-   "cache_read_input_tokens": 66188165,
-   "output_tokens": 280352,
-   "thinking_tokens": 75149,
-   "calls": 342
+   "input_tokens": 692,
+   "cache_creation_input_tokens": 606925,
+   "cache_read_input_tokens": 67263742,
+   "output_tokens": 282720,
+   "thinking_tokens": 75469,
+   "calls": 346
   },
-  "reconciliation": {},
+  "reconciliation": {
+   "input_tokens": {
+    "per_call_sum": 692,
+    "cost_state": 70925,
+    "missing": 70233,
+    "missing_pct": 99.02
+   },
+   "output_tokens": {
+    "per_call_sum": 282720,
+    "cost_state": 307482,
+    "missing": 24762,
+    "missing_pct": 8.05
+   },
+   "cache_read_input_tokens": {
+    "per_call_sum": 67263742,
+    "cost_state": 67970717,
+    "missing": 706975,
+    "missing_pct": 1.04
+   },
+   "cache_creation_input_tokens": {
+    "per_call_sum": 606925,
+    "cost_state": 675524,
+    "missing": 68599,
+    "missing_pct": 10.15
+   },
+   "thinking_tokens": {
+    "per_call_sum": 75469,
+    "cost_state": 78228,
+    "missing": 2759,
+    "missing_pct": 3.53
+   },
+   "cost_state_as_of_epoch": 1798036473.224,
+   "last_api_call_epoch": 1798035970.526,
+   "cost_state_is_stale": false,
+   "explanation": "Per-call assistant records are a lower bound: title generation and the per-turn classifier are billed model calls with no assistant record. Use cost_state for totals and the per-call series only for phase shares."
+  },
   "by_phase": {
    "unattributed|claude-opus-5|main": {
-    "input_tokens": 8,
-    "cache_creation_input_tokens": 24234,
-    "cache_read_input_tokens": 137218,
-    "output_tokens": 693,
-    "thinking_tokens": 77,
-    "calls": 4
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 28268,
+    "cache_read_input_tokens": 1212795,
+    "output_tokens": 3061,
+    "thinking_tokens": 397,
+    "calls": 8
    },
    "A_context_warmup|claude-opus-5|main": {
     "input_tokens": 102,
@@ -126,10 +192,15 @@
     "calls": 209
    }
   },
-  "n_api_calls": 342,
+  "n_api_calls": 346,
   "cost_usd_recomputed_from_pricing_json": {
-   "value": null,
-   "source": "unknown",
+   "value": {
+    "claude-haiku-5-5": null,
+    "claude-opus-5": null,
+    "claude-sonnet-5-5": null,
+    "total": 0.0
+   },
+   "source": "derived",
    "method": "token counts x pricing.json rates; cross-check on the harness-reported costUSD"
   }
  },
@@ -137,34 +208,34 @@
   "agent": {
    "from_harness": {
     "api_duration_s": {
-     "value": null,
-     "source": "unknown",
-     "method": "no cost-state record"
+     "value": 3998.0,
+     "source": "measured",
+     "method": "cost-state.totalAPIDuration (ms), model time"
     },
     "tool_duration_s": {
-     "value": null,
-     "source": "unknown",
-     "method": "no cost-state record"
+     "value": 5684.0,
+     "source": "measured",
+     "method": "cost-state.totalToolDuration (ms), tool execution incl. training"
     },
     "session_open_s": {
-     "value": null,
-     "source": "unknown",
-     "method": "no cost-state record"
+     "value": 10175.4,
+     "source": "measured",
+     "method": "cost-state.totalDuration (ms). NOTE: this is how long the session was open, idle included; it is NOT working time and must not be reported as agent effort."
     }
    },
    "from_timestamps": {
     "model_latency_s": {
-     "value": 2326.4,
+     "value": 2352.6,
      "source": "derived",
      "method": "sum over consecutive (user -> assistant) timestamp gaps < 3600 s"
     },
     "tool_exec_s": {
-     "value": 5885.7,
+     "value": 5917.6,
      "source": "derived",
      "method": "sum over consecutive (assistant -> user) timestamp gaps < 3600 s"
     },
     "agent_active_s": {
-     "value": 9538.0,
+     "value": 9602.5,
      "source": "derived",
      "method": "transcript span minus idle gaps > 600 s (0 gaps removed)"
     },

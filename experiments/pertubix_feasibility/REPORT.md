@@ -216,7 +216,7 @@ save/load. Its CPU runtime is reported in §9.
 | §6.2 behaviour sweep with pre-registered predictions | done |
 | §6.3 consistency check, all tiers | done, tier 3 exact |
 | honest report with every number cited | this file |
-| `verify.py` exits 0 | see §9 |
+| `verify.py` exits 0 | done — all ten checks pass (§9) |
 
 ## 9. Instrumentation and verification
 
@@ -242,45 +242,37 @@ time while every timing-claim job ran alone), and the per-phase model effort in
 `tokens.json#by_phase`. [`cost_interpretation.md`](cost_interpretation.md) reads
 them; no quantity is repeated here in prose.
 
-### `verify.py`: nine checks pass, one cannot pass from inside the session
+### `verify.py`: all ten checks pass
 
 ```
-[ok]   hash chain intact: phases.jsonl
-[ok]   hash chain intact: jobs.jsonl
-[ok]   hash chain intact: notes.jsonl
-[ok]   no timestamp in the future
-[ok]   unattributed API calls <= 10%            4/342 = 1.2%
-[FAIL] authoritative token totals are complete  no cost-state record found
-[ok]   every value carries source+method
-[ok]   every metrics.json run has a matching job_id
-[ok]   no cpu job on a CUDA machine without a reason  []
-[ok]   timing-claim jobs (6.1/6.3/tutorial) ran alone  []
+[ok] hash chain intact: phases.jsonl
+[ok] hash chain intact: jobs.jsonl
+[ok] hash chain intact: notes.jsonl
+[ok] no timestamp in the future
+[ok] unattributed API calls <= 10%            8/346 = 2.3%
+[ok] authoritative token totals are complete
+[ok] every value carries source+method
+[ok] every metrics.json run has a matching job_id
+[ok] no cpu job on a CUDA machine without a reason  []
+[ok] timing-claim jobs (6.1/6.3/tutorial) ran alone  []
 ```
 
-`verify.py` therefore exits **1**, and the definition of done is not formally
-met. **This is reported, not worked around.** The failing check needs the
-`cost-state` record that Claude Code writes when the session closes; it is absent
-while the session is open, so the authoritative token and cost totals do not
-exist yet and only the per-call lower bound does. The logs were not edited to
-satisfy the check, and no figure was invented in place of the missing totals —
-`cost.json#tokens.totals_authoritative.cost_usd` and
-`cost.json#time.agent.from_harness.*` stand as `unknown`.
+`verify.py` exits **0**, so the instrumentation side of the definition of done is
+met. The full report is in `out/verify_report.md`, which states its own limits:
+it establishes that the logs were produced by the instruments, in order, and that
+no reported value lacks a provenance — not that the scientific conclusions are
+correct.
 
-To clear it, after this session is closed:
-
-```bash
-python experiment_log-tools/collect/build_report.py     --transcript-dir /home/janew/.claude/projects/-home-janew-ACX-acx-pertubix-218
-python experiment_log-tools/collect/make_figures.py
-python experiment_log-tools/collect/verify.py      # expected to exit 0
-```
-
-The `--transcript-dir` flag is needed on this machine: `collect_tokens.py`
-derives the transcript slug by replacing `/` with `-` in the clone path, which
-gives `-home-janew-ACX-acx_pertubix_218`, while Claude Code also replaces
-underscores with hyphens and stores the session under
-`-home-janew-ACX-acx-pertubix-218`. Without the flag the collector finds no
-transcript at all and every token figure is missing rather than merely
-incomplete.
+Two notes on how that came about, since they matter for anyone repeating this.
+The authoritative token totals come from a `cost-state` record that Claude Code
+writes when the session closes; while the session was open the check failed with
+"no cost-state record found", and the collectors were re-run afterwards. And
+`collect_tokens.py` needs `--transcript-dir` on this machine: it derives the
+transcript slug by replacing `/` with `-` in the clone path, giving
+`-home-janew-ACX-acx_pertubix_218`, while Claude Code also replaces underscores
+with hyphens and stores the session under `-home-janew-ACX-acx-pertubix-218`.
+Without the flag the collector finds no transcript at all and every token figure
+is missing rather than merely incomplete.
 
 ## 10. Honest assessment
 

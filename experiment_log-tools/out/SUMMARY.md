@@ -1,6 +1,6 @@
 # Run summary
 
-Generated 2026-12-23T14:25:06.480Z at commit `4f1515b1ae070120a0cbc13ce40c5df51b86da2e`.
+Generated 2026-12-23T14:40:26.416Z at commit `b8fc6c125d51d9451955aa94ee4c135cef6306b0`.
 
 Read this page first. Every number names its own source; a number that could not be measured says `unknown` rather than carrying an estimate.
 
@@ -8,9 +8,12 @@ Read this page first. Every number names its own source; a number that could not
 
 | Quantity | Value | Source |
 |---|---|---|
-| Cost, harness-reported | $unknown | unknown |
-| Cost, recomputed from `pricing.json` | unknown | unknown |
-| API calls (deduplicated) | 342 | measured |
+| Cost, harness-reported | $47.7338 | measured |
+| Cost, recomputed from `pricing.json` | see cost.json | derived |
+| claude-haiku-5-5 tokens (in / out / think / cache-read) | 67,611 / 3,085 / 1,931 / 0 | measured |
+| claude-opus-5 tokens (in / out / think / cache-read) | 3,300 / 297,289 / 75,469 / 67,900,951 | measured |
+| claude-sonnet-5-5 tokens (in / out / think / cache-read) | 14 / 7,108 / 828 / 69,766 | measured |
+| API calls (deduplicated) | 346 | measured |
 
 ## Time - three buckets, never summed
 
@@ -21,10 +24,10 @@ Agent time and compute overlap whenever a job runs in the background, so a singl
 | compute | 189.3 min | 94.2 min | measured |
 | data | 1.1 min | 1.1 min | measured |
 | other | 0.0 min | 0.0 min | measured |
-| agent: model time | unknown | - | unknown |
-| agent: tool execution | unknown | - | unknown |
-| agent: active (idle removed) | - | 159.0 min | derived |
-| session open (idle included, NOT effort) | - | unknown | unknown |
+| agent: model time | 66.6 min | - | measured |
+| agent: tool execution | 94.7 min | - | measured |
+| agent: active (idle removed) | - | 160.0 min | derived |
+| session open (idle included, NOT effort) | - | 2.83 h | measured |
 
 ## Jobs and parallelism
 
@@ -78,7 +81,7 @@ Source data: `figures_data/`.
 
 ## Verification
 
-Generated 2026-12-23T14:21:52.509Z at commit `b84d0325715fb45f0ef0a2999efea2ac10863528`.
+Generated 2026-12-23T14:25:07.995Z at commit `4f1515b1ae070120a0cbc13ce40c5df51b86da2e`.
 
 **Result: FAIL**
 
@@ -88,7 +91,7 @@ Generated 2026-12-23T14:21:52.509Z at commit `b84d0325715fb45f0ef0a2999efea2ac10
 | hash chain intact: jobs.jsonl | pass |  |
 | hash chain intact: notes.jsonl | pass |  |
 | no timestamp in the future | pass |  |
-| unattributed API calls <= 10% | pass | 4/322 = 1.2% |
+| unattributed API calls <= 10% | pass | 4/342 = 1.2% |
 | authoritative token totals are complete | **fail** | no cost-state record found |
 | every value carries source+method | pass |  |
 | every metrics.json run has a matching job_id | pass |  |

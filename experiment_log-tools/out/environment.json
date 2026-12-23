@@ -1,0 +1,69 @@
+{
+ "generated_at": "2026-12-23T11:39:24.246Z",
+ "git_head": "d7e042fd2103704a6015bce12d4a7fcede403c04",
+ "git_branch": "218-feasibility-experiment-pertubix-agent-re-implementation-of-the-compositional-perturbation-autoencoder-cpa",
+ "repo_root": "/home/janew/ACX/acx_pertubix_218",
+ "platform": {
+  "system": "Linux",
+  "release": "6.6.87.2-microsoft-standard-WSL2",
+  "machine": "x86_64",
+  "python": "3.12.15",
+  "executable": "/home/janew/ACX/acx_pertubix_218/.venv/bin/python",
+  "is_wsl": true
+ },
+ "torch": {
+  "version": "2.14.1+cu130",
+  "cuda_build": "13.0",
+  "cuda_available": true,
+  "arch_list": [
+   "sm_75",
+   "sm_80",
+   "sm_86",
+   "sm_90",
+   "sm_100",
+   "sm_120"
+  ],
+  "device_count": 1,
+  "device_name": "NVIDIA GeForce RTX 5060 Ti",
+  "capability": [
+   12,
+   0
+  ],
+  "vram_total_mib": 16284,
+  "required_arch": "sm_120",
+  "arch_supported": true
+ },
+ "smoke_train_cuda": {
+  "ok": true,
+  "steps": 2000,
+  "seconds": 5.61,
+  "final_loss": 0.0015612124698236585
+ },
+ "nvidia_smi": {
+  "path": "/usr/lib/wsl/lib/nvidia-smi",
+  "gpus": [
+   "NVIDIA GeForce RTX 5060 Ti, 16311 MiB, 621.47, 180.00 W"
+  ]
+ },
+ "cpu": {
+  "count": 12,
+  "model": "AMD Ryzen 5 3600 6-Core Processor"
+ },
+ "ram_gb": 43.1,
+ "claude_code": {
+  "cli_path": null,
+  "transcript_dir": "/home/janew/.claude/projects/-home-janew-ACX-acx_pertubix_218",
+  "transcript_dir_exists": false,
+  "transcript_dir_writable": true
+ },
+ "pricing_json": {
+  "path": "/home/janew/ACX/acx_pertubix_218/experiment_log-tools/pricing.json",
+  "present": true,
+  "filled_in": false
+ },
+ "problems": [],
+ "notes": [
+  "pricing.json has no rates, so cost will not be recomputed. Token counts are unaffected and the harness-reported cost still appears."
+ ],
+ "preflight_passed": true
+}

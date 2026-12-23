@@ -1,0 +1,438 @@
+{
+ "schema_version": 2,
+ "generated_by": "experiment_log-tools/collect/build_report.py",
+ "generated_at": "2026-12-23T14:21:37.937Z",
+ "git_head": "b84d0325715fb45f0ef0a2999efea2ac10863528",
+ "readme": "Every value carries source and method. 'estimated' is not a permitted source; a value that cannot be measured is 'unknown'. The three buckets agent / compute / data are reported separately and MUST NOT be summed: a background job's compute time overlaps the agent's own working time.",
+ "environment": {
+  "generated_at": "2026-12-23T11:39:24.246Z",
+  "git_head": "d7e042fd2103704a6015bce12d4a7fcede403c04",
+  "git_branch": "218-feasibility-experiment-pertubix-agent-re-implementation-of-the-compositional-perturbation-autoencoder-cpa",
+  "repo_root": "/home/janew/ACX/acx_pertubix_218",
+  "platform": {
+   "system": "Linux",
+   "release": "6.6.87.2-microsoft-standard-WSL2",
+   "machine": "x86_64",
+   "python": "3.12.15",
+   "executable": "/home/janew/ACX/acx_pertubix_218/.venv/bin/python",
+   "is_wsl": true
+  },
+  "torch": {
+   "version": "2.14.1+cu130",
+   "cuda_build": "13.0",
+   "cuda_available": true,
+   "arch_list": [
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+   ],
+   "device_count": 1,
+   "device_name": "NVIDIA GeForce RTX 5060 Ti",
+   "capability": [
+    12,
+    0
+   ],
+   "vram_total_mib": 16284,
+   "required_arch": "sm_120",
+   "arch_supported": true
+  },
+  "smoke_train_cuda": {
+   "ok": true,
+   "steps": 2000,
+   "seconds": 5.61,
+   "final_loss": 0.0015612124698236585
+  },
+  "nvidia_smi": {
+   "path": "/usr/lib/wsl/lib/nvidia-smi",
+   "gpus": [
+    "NVIDIA GeForce RTX 5060 Ti, 16311 MiB, 621.47, 180.00 W"
+   ]
+  },
+  "cpu": {
+   "count": 12,
+   "model": "AMD Ryzen 5 3600 6-Core Processor"
+  },
+  "ram_gb": 43.1,
+  "claude_code": {
+   "cli_path": null,
+   "transcript_dir": "/home/janew/.claude/projects/-home-janew-ACX-acx_pertubix_218",
+   "transcript_dir_exists": false,
+   "transcript_dir_writable": true
+  },
+  "pricing_json": {
+   "path": "/home/janew/ACX/acx_pertubix_218/experiment_log-tools/pricing.json",
+   "present": true,
+   "filled_in": false
+  },
+  "problems": [],
+  "notes": [
+   "pricing.json has no rates, so cost will not be recomputed. Token counts are unaffected and the harness-reported cost still appears."
+  ],
+  "preflight_passed": true
+ },
+ "tokens": {
+  "totals_authoritative": {
+   "by_model": {},
+   "cost_usd": {
+    "value": null,
+    "source": "unknown",
+    "method": "no cost-state record in any session file"
+   },
+   "n_cost_state_records": 0
+  },
+  "per_call_lower_bound": {
+   "input_tokens": 644,
+   "cache_creation_input_tokens": 582302,
+   "cache_read_input_tokens": 61070156,
+   "output_tokens": 267169,
+   "thinking_tokens": 72623,
+   "calls": 322
+  },
+  "reconciliation": {},
+  "by_phase": {
+   "unattributed|claude-opus-5|main": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 24234,
+    "cache_read_input_tokens": 137218,
+    "output_tokens": 693,
+    "thinking_tokens": 77,
+    "calls": 4
+   },
+   "A_context_warmup|claude-opus-5|main": {
+    "input_tokens": 102,
+    "cache_creation_input_tokens": 173176,
+    "cache_read_input_tokens": 6795401,
+    "output_tokens": 30061,
+    "thinking_tokens": 16530,
+    "calls": 51
+   },
+   "B_core_implementation|claude-opus-5|main": {
+    "input_tokens": 156,
+    "cache_creation_input_tokens": 143562,
+    "cache_read_input_tokens": 21416161,
+    "output_tokens": 107592,
+    "thinking_tokens": 24114,
+    "calls": 78
+   },
+   "C_test_improve_tutorial|claude-opus-5|main": {
+    "input_tokens": 378,
+    "cache_creation_input_tokens": 241330,
+    "cache_read_input_tokens": 32721376,
+    "output_tokens": 128823,
+    "thinking_tokens": 31902,
+    "calls": 189
+   }
+  },
+  "n_api_calls": 322,
+  "cost_usd_recomputed_from_pricing_json": {
+   "value": null,
+   "source": "unknown",
+   "method": "token counts x pricing.json rates; cross-check on the harness-reported costUSD"
+  }
+ },
+ "time": {
+  "agent": {
+   "from_harness": {
+    "api_duration_s": {
+     "value": null,
+     "source": "unknown",
+     "method": "no cost-state record"
+    },
+    "tool_duration_s": {
+     "value": null,
+     "source": "unknown",
+     "method": "no cost-state record"
+    },
+    "session_open_s": {
+     "value": null,
+     "source": "unknown",
+     "method": "no cost-state record"
+    }
+   },
+   "from_timestamps": {
+    "model_latency_s": {
+     "value": 2206.2,
+     "source": "derived",
+     "method": "sum over consecutive (user -> assistant) timestamp gaps < 3600 s"
+    },
+    "tool_exec_s": {
+     "value": 5874.3,
+     "source": "derived",
+     "method": "sum over consecutive (assistant -> user) timestamp gaps < 3600 s"
+    },
+    "agent_active_s": {
+     "value": 9328.2,
+     "source": "derived",
+     "method": "transcript span minus idle gaps > 600 s (0 gaps removed)"
+    },
+    "idle_gaps_removed": 0,
+    "idle_threshold_s": 600.0
+   },
+   "warning": "cost-state.totalDuration is how long the session was OPEN, idle included. It is not working time. Attempt 1 reported 7.5 h of 'agent time' which happened to sit near that number while the actual work spanned about 1 h 40."
+  },
+  "compute": {
+   "categories": [
+    "ae_training",
+    "test_suite",
+    "ae_evaluation",
+    "notebook_execution"
+   ],
+   "work_seconds": {
+    "value": 11360.9,
+    "source": "measured",
+    "method": "sum of job durations in this bucket"
+   },
+   "occupied_seconds": {
+    "value": 5654.7,
+    "source": "derived",
+    "method": "union of job intervals in this bucket"
+   }
+  },
+  "data": {
+   "categories": [
+    "data_fetch",
+    "data_prepare"
+   ],
+   "work_seconds": {
+    "value": 67.2,
+    "source": "measured",
+    "method": "sum of job durations in this bucket"
+   },
+   "occupied_seconds": {
+    "value": 67.2,
+    "source": "derived",
+    "method": "union of job intervals in this bucket"
+   }
+  },
+  "other": {
+   "categories": [],
+   "work_seconds": {
+    "value": 0,
+    "source": "measured",
+    "method": "sum of job durations in this bucket"
+   },
+   "occupied_seconds": {
+    "value": 0,
+    "source": "derived",
+    "method": "union of job intervals in this bucket"
+   }
+  },
+  "never_sum_these": [
+   "agent",
+   "compute",
+   "data"
+  ]
+ },
+ "jobs": {
+  "n_jobs": 118,
+  "n_failed": 13,
+  "max_parallel_jobs": 4,
+  "work_seconds_total": {
+   "value": 11428.1,
+   "source": "measured",
+   "method": "sum of all job durations"
+  },
+  "occupied_seconds_total": {
+   "value": 5721.8,
+   "source": "derived",
+   "method": "union of all job intervals"
+  },
+  "concurrency_factor_total": {
+   "value": 1.997,
+   "source": "derived",
+   "method": "work/occupied over all jobs"
+  },
+  "share_of_work_with_company": {
+   "value": 0.631,
+   "source": "derived",
+   "method": "fraction of summed job time during which another job also ran"
+  },
+  "by_category": {
+   "data_fetch": {
+    "n_jobs": 2,
+    "work_seconds": {
+     "value": 9.2,
+     "source": "measured",
+     "method": "sum of (t_end - t_start) over jobs"
+    },
+    "occupied_seconds": {
+     "value": 9.2,
+     "source": "derived",
+     "method": "length of the union of job intervals"
+    },
+    "concurrency_factor": {
+     "value": 1.0,
+     "source": "derived",
+     "method": "work_seconds / occupied_seconds; 1.0 means strictly serial"
+    }
+   },
+   "data_prepare": {
+    "n_jobs": 8,
+    "work_seconds": {
+     "value": 58.0,
+     "source": "measured",
+     "method": "sum of (t_end - t_start) over jobs"
+    },
+    "occupied_seconds": {
+     "value": 58.0,
+     "source": "derived",
+     "method": "length of the union of job intervals"
+    },
+    "concurrency_factor": {
+     "value": 1.0,
+     "source": "derived",
+     "method": "work_seconds / occupied_seconds; 1.0 means strictly serial"
+    }
+   },
+   "ae_training": {
+    "n_jobs": 91,
+    "work_seconds": {
+     "value": 10605.6,
+     "source": "measured",
+     "method": "sum of (t_end - t_start) over jobs"
+    },
+    "occupied_seconds": {
+     "value": 4899.4,
+     "source": "derived",
+     "method": "length of the union of job intervals"
+    },
+    "concurrency_factor": {
+     "value": 2.165,
+     "source": "derived",
+     "method": "work_seconds / occupied_seconds; 1.0 means strictly serial"
+    }
+   },
+   "test_suite": {
+    "n_jobs": 9,
+    "work_seconds": {
+     "value": 137.6,
+     "source": "measured",
+     "method": "sum of (t_end - t_start) over jobs"
+    },
+    "occupied_seconds": {
+     "value": 137.6,
+     "source": "derived",
+     "method": "length of the union of job intervals"
+    },
+    "concurrency_factor": {
+     "value": 1.0,
+     "source": "derived",
+     "method": "work_seconds / occupied_seconds; 1.0 means strictly serial"
+    }
+   },
+   "ae_evaluation": {
+    "n_jobs": 1,
+    "work_seconds": {
+     "value": 7.5,
+     "source": "measured",
+     "method": "sum of (t_end - t_start) over jobs"
+    },
+    "occupied_seconds": {
+     "value": 7.5,
+     "source": "derived",
+     "method": "length of the union of job intervals"
+    },
+    "concurrency_factor": {
+     "value": 1.0,
+     "source": "derived",
+     "method": "work_seconds / occupied_seconds; 1.0 means strictly serial"
+    }
+   },
+   "notebook_execution": {
+    "n_jobs": 7,
+    "work_seconds": {
+     "value": 610.3,
+     "source": "measured",
+     "method": "sum of (t_end - t_start) over jobs"
+    },
+    "occupied_seconds": {
+     "value": 610.3,
+     "source": "derived",
+     "method": "length of the union of job intervals"
+    },
+    "concurrency_factor": {
+     "value": 1.0,
+     "source": "derived",
+     "method": "work_seconds / occupied_seconds; 1.0 means strictly serial"
+    }
+   }
+  }
+ },
+ "gpu": {
+  "energy_wh": {
+   "value": 56.342,
+   "source": "derived",
+   "method": "trapezoidal integral of nvidia-smi power.draw over each job"
+  },
+  "gpu_hours": {
+   "value": 2.5861,
+   "source": "derived",
+   "method": "seconds with utilisation >= 5.0 %, summed"
+  }
+ },
+ "code": {
+  "status": {
+   "value": null,
+   "source": "unknown",
+   "method": "git failed: CalledProcessError(128, ['git', 'merge-base', 'HEAD', 'main'])"
+  }
+ },
+ "agent_reported": {
+  "note": "Everything here was written by the agent through note.py and is source=reported_by_agent. It is kept separate from the measured tables on purpose and is never merged into them.",
+  "n_notes": 27,
+  "by_kind": {
+   "decision": 7,
+   "failure": 1,
+   "fix": 4,
+   "information_gap": 8,
+   "milestone": 3,
+   "observation": 4
+  },
+  "failure_classes": {
+   "numerical": 1
+  }
+ },
+ "phases": {
+  "n_markers": 5,
+  "segments": [
+   {
+    "phase": "A_context_warmup",
+    "event": "enter",
+    "tag": "",
+    "why": "reading issue 218 and requirement doc, reference paper/code, AGENTS.md, inspecting data, designing subset",
+    "timestamp": "2026-12-23T11:46:19.558Z"
+   },
+   {
+    "phase": "B_core_implementation",
+    "event": "enter",
+    "tag": "",
+    "why": "architecture, loss, trainer, config, pipeline, visualizer, exports, subset builder",
+    "timestamp": "2026-12-23T11:55:24.298Z"
+   },
+   {
+    "phase": "C_test_improve_tutorial",
+    "event": "enter",
+    "tag": "6.1",
+    "why": "reference comparison against Varix and Supervisix on identical settings",
+    "timestamp": "2026-12-23T12:22:17.692Z"
+   },
+   {
+    "phase": "B_core_implementation",
+    "event": "enter",
+    "tag": "",
+    "why": "fixing the discriminator initialisation order found by the reproducibility diagnostic",
+    "timestamp": "2026-12-23T13:32:18.531Z"
+   },
+   {
+    "phase": "C_test_improve_tutorial",
+    "event": "enter",
+    "tag": "6.1",
+    "why": "re-running the Pertubix runs of blocks 6.1 and 6.2 after the reproducibility fix",
+    "timestamp": "2026-12-23T13:36:20.922Z"
+   }
+  ]
+ }
+}

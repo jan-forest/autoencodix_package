@@ -239,10 +239,21 @@ class PertubixTrainer(GeneralTrainer):
         self._setup_adversaries()
 
     def _setup_adversaries(self) -> None:
-        """Move the discriminators to the device and build their optimiser."""
+        """Rebuild the discriminators, move them to the device, give them an optimiser.
+
+        The rebuild is not redundant. ``BaseTrainer.setup_trainer`` constructs
+        the loss *before* it seeds the random number generators, so the
+        discriminators created in ``PertubixLoss.__init__`` carry weights drawn
+        from an unseeded generator and differ from process to process. Building
+        them again here - after ``super().setup_trainer()`` has seeded
+        everything and built the autoencoder - makes a Pertubix run
+        reproducible, which it measurably is not otherwise.
+        """
         self._adv_optimizer = None
         if not getattr(self._loss_fn, "adv_enabled", False):
             return
+        if hasattr(self._loss_fn, "build_discriminators"):
+            self._loss_fn.build_discriminators()
         self._loss_fn = self._fabric.to_device(self._loss_fn)
         parameters = list(self._loss_fn.discriminator_parameters())
         if not parameters:

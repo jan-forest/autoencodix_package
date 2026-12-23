@@ -56,6 +56,33 @@ class PertubixLoss(VarixLoss):
         self.cov_discriminators: Dict[str, nn.Module] = {}
         self._adv_ce = nn.CrossEntropyLoss(reduction=config.loss_reduction)
         self._batch_labels: Optional[Dict[str, Any]] = None
+        self.build_discriminators()
+
+    def build_discriminators(self) -> None:
+        """(Re)create the adversarial discriminators from the config.
+
+        ``__init__`` calls this, so a standalone ``PertubixLoss`` is ready to
+        use. ``PertubixTrainer`` calls it a **second** time during
+        ``setup_trainer``, and that call is the one that matters for
+        reproducibility: ``BaseTrainer.setup_trainer`` constructs the loss
+        before it seeds the random number generators, so discriminators built
+        in ``__init__`` would get weights from an unseeded generator and differ
+        between processes. Every other pipeline's loss holds no parameters, so
+        the ordering is invisible there.
+
+        Raises:
+            ValueError: If a discriminator is requested but the corresponding
+                level vocabulary is missing from the config.
+        """
+        config = self.config
+        # On a rebuild these names are already registered submodules, and a
+        # module name cannot be re-assigned a plain dict: unregister them first
+        # so that the degenerate case keeps a plain empty dict, which is what
+        # makes the module graph identical to Varix's.
+        for name in ("pert_discriminator", "cov_discriminators"):
+            self._modules.pop(name, None)
+        self.pert_discriminator = None
+        self.cov_discriminators = {}
 
         latent_dim = config.latent_dim
         hidden = getattr(config, "adv_hidden_dim", 128)

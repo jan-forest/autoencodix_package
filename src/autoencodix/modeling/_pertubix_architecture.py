@@ -264,16 +264,22 @@ class PertubixArchitecture(VarixArchitecture):
         )
 
     # -------------------------------------------------------- counterfactuals
-    def get_basal_latent(self, x: torch.Tensor) -> torch.Tensor:
+    def get_basal_latent(self, x: torch.Tensor, use_mean: bool = False) -> torch.Tensor:
         """Return the basal latent state of the input, without composition.
 
         Args:
             x: Input tensor of shape (batch_size, input_dim).
+            use_mean: Return the posterior mean instead of a sample from it.
+                The ``Varix`` encoder clamps ``logvar`` from below, so a sample
+                always carries noise of unit scale; the mean is the better
+                deterministic summary for probes and plots.
 
         Returns:
             The basal latent state of shape (batch_size, latent_dim).
         """
         mu, logvar = self.encode(x)
+        if use_mean:
+            return mu
         return self.reparameterize(mu, logvar)
 
     def counterfactual(
@@ -282,6 +288,7 @@ class PertubixArchitecture(VarixArchitecture):
         pert_index: Optional[torch.Tensor] = None,
         cov_index: Optional[Dict[str, torch.Tensor]] = None,
         dose: Optional[torch.Tensor] = None,
+        use_mean: bool = False,
     ) -> Tuple[torch.Tensor, torch.Tensor]:
         """Decode the cells under a different perturbation.
 
@@ -297,6 +304,8 @@ class PertubixArchitecture(VarixArchitecture):
             cov_index: Long tensors of shape (batch_size,) per covariate column;
                 the observed covariates are normally kept.
             dose: Optional dose scaling of shape (batch_size,).
+            use_mean: Start from the posterior mean instead of a sample, which
+                makes the counterfactual deterministic.
 
         Returns:
             Tuple of the counterfactual reconstruction and the counterfactual
@@ -305,8 +314,7 @@ class PertubixArchitecture(VarixArchitecture):
         previous = self._conditioning
         try:
             self.set_conditioning(pert_index=pert_index, cov_index=cov_index, dose=dose)
-            mu, logvar = self.encode(x)
-            z_basal = self.reparameterize(mu, logvar)
+            z_basal = self.get_basal_latent(x, use_mean=use_mean)
             z_pert, z_cov, _ = self._compose(z_basal)
             z = z_basal + z_pert + z_cov
             return self.decode(z), z

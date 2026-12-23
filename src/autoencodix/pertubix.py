@@ -228,7 +228,7 @@ class Pertubix(BasePipeline):
 
     # ----------------------------------------------------------- public API
     def get_latent_space(
-        self, kind: str = "composed", split: str = "test"
+        self, kind: str = "composed", split: str = "test", use_mean: bool = True
     ) -> pd.DataFrame:
         """Return the basal or the composed latent space of one split.
 
@@ -241,6 +241,10 @@ class Pertubix(BasePipeline):
         Args:
             kind: "basal" or "composed".
             split: "train", "valid" or "test".
+            use_mean: Use the posterior mean rather than a sample from it. The
+                ``Varix`` encoder clamps ``logvar`` from below, so a sampled
+                latent always carries noise of unit scale; the mean is the
+                deterministic summary used for the probes and the plots.
 
         Returns:
             DataFrame of shape (n_samples, latent_dim) indexed by sample id.
@@ -264,7 +268,7 @@ class Pertubix(BasePipeline):
                 features = features.to(
                     device=device, dtype=next(model.parameters()).dtype
                 )
-                z_basal = model.get_basal_latent(features)
+                z_basal = model.get_basal_latent(features, use_mean=use_mean)
                 if kind == "composed":
                     pert_index, cov_index, dose = self._conditioning_for(
                         dataset, sample_ids, device
@@ -289,6 +293,7 @@ class Pertubix(BasePipeline):
         target_perturbation: str,
         split: str = "test",
         source_perturbation: Optional[str] = None,
+        use_mean: bool = True,
     ) -> Dict[str, pd.DataFrame]:
         """Predict what the cells would look like under another perturbation.
 
@@ -302,6 +307,8 @@ class Pertubix(BasePipeline):
             split: Split whose cells are used as the starting point.
             source_perturbation: If given, only cells observed under this level
                 are used; typically the control level.
+            use_mean: Start from the posterior mean rather than a sample, which
+                makes the prediction deterministic.
 
         Returns:
             Dict with "observed" (the reconstruction under the observed
@@ -353,16 +360,24 @@ class Pertubix(BasePipeline):
                 pert_index, cov_index, dose = self._conditioning_for(
                     dataset, sample_ids, device
                 )
-                model.set_conditioning(
-                    pert_index=pert_index, cov_index=cov_index, dose=dose
+                recon_observed, _ = model.counterfactual(
+                    features,
+                    pert_index=pert_index,
+                    cov_index=cov_index,
+                    dose=dose,
+                    use_mean=use_mean,
                 )
-                observed.append(model(features).reconstruction.cpu().numpy())
+                observed.append(recon_observed.cpu().numpy())
 
                 target_index, cov_index, dose = self._conditioning_for(
                     dataset, sample_ids, device, perturbation=target_perturbation
                 )
                 recon_cf, z_cf = model.counterfactual(
-                    features, pert_index=target_index, cov_index=cov_index, dose=dose
+                    features,
+                    pert_index=target_index,
+                    cov_index=cov_index,
+                    dose=dose,
+                    use_mean=use_mean,
                 )
                 counterfactual.append(recon_cf.cpu().numpy())
                 latent.append(z_cf.cpu().numpy())

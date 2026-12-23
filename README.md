@@ -99,6 +99,7 @@ Every architecture is a **pipeline object** with the same set of steps. Call `.r
 | [`Disentanglix`](#disentanglix) | Disentangled VAE | Independent factors of variation | Tabular, single-cell | [Chen et al. 2018](https://arxiv.org/abs/1802.04942) |
 | [`Maskix`](#maskix) | Masked AE | Robust embeddings, imputation | Tabular, single-cell | [Fang et al. 2024](https://doi.org/10.1093/bioinformatics/btae020) |
 | [`Supervisix`](#supervisix) | Semi-supervised VAE | Label-guided embeddings | Tabular, single-cell | [Das et al. 2022](https://arxiv.org/abs/2203.14865) |
+| [`Pertubix`](#pertubix) | Compositional perturbation VAE | Disentangled basal state, counterfactual prediction | Tabular, single-cell | [Lotfollahi et al. 2023](https://doi.org/10.15252/msb.202211517) |
 | [`Stackix`](#stackix) | Hierarchical VAE | Multi-modal integration, unpaired data | Multi-modal tabular | [Simidjievski et al. 2019](https://doi.org/10.3389/fgene.2019.01205) |
 | [`XModalix`](#xmodalix) | Cross-modal VAE | Translation between modalities | Tabular ↔ images | [Yang & Uhler 2019](https://arxiv.org/abs/1902.03515) |
 | [`Imagix`](#imagix-and-imagix3d) | Convolutional VAE | Image embeddings | 2D images | [Yang & Uhler 2019](https://arxiv.org/abs/1902.03515) |
@@ -139,6 +140,12 @@ A masked autoencoder that randomly corrupts input entries and learns both to **r
 A semi-supervised VAE that adds **class-cohesion and class-separation losses** on top of the VAE objective, pulling samples toward their class center and pushing class centers apart. **Use it** when (partial) labels such as cell types, disease groups or any other class annotation are available and the latent space should reflect them. **Strengths:** label-aware embeddings that still model unlabeled samples, and better separation for downstream classification.
 
 <sub>**Based on:** the cluster (center) loss of the semi-supervised VAE in Das, Lønfeldt, Pagsberg & Clemmensen (2022). Towards transferable speech emotion representation: on loss functions for cross-lingual latent representations. *ICASSP 2022*. [arXiv:2203.14865](https://arxiv.org/abs/2203.14865)</sub>
+
+### Pertubix
+
+A **compositional perturbation autoencoder**: the encoder produces a *basal* latent state that adversarial discriminators keep free of perturbation and covariate information, and learned **additive embeddings** — one per perturbation level, one per covariate level — are added to it before decoding. The control level's embedding is held at exactly zero. **Use it** when samples carry a condition or treatment label together with covariates such as tissue or batch, and you want an embedding in which that label is factored out, or want to ask what a sample would look like under a different condition (`counterfactual()`). **Strengths:** an explicitly disentangled basal state, counterfactual decoding, and separable per-level effects; with every embedding and adversarial weight set to zero it reduces to `Varix`.
+
+<sub>**Based on:** Lotfollahi et al. (2023). Predicting cellular responses to complex perturbations in high-throughput screens. *Mol. Syst. Biol.* 19(6), e11517. [doi:10.15252/msb.202211517](https://doi.org/10.15252/msb.202211517)</sub>
 
 ### Stackix
 

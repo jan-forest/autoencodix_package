@@ -14,6 +14,7 @@ nav:
       - Ontix: tutorials/PipelineTutorials/Ontix.ipynb
       - Maskix: tutorials/PipelineTutorials/Maskix.ipynb
       - Supervisix: tutorials/PipelineTutorials/Supervisix.ipynb
+      - Pertubix: tutorials/PipelineTutorials/Pertubix.ipynb
       - Imagix: tutorials/PipelineTutorials/Imagix.ipynb
       - Imagix3D: tutorials/PipelineTutorials/Imagix3D.ipynb
       - X-Modalix: tutorials/PipelineTutorials/XModalix.ipynb
@@ -41,6 +42,7 @@ nav:
   - Maskix: api/maskix.md
   - Modeling: api/modeling.md
   - Ontix: api/ontix.md
+  - Pertubix: api/pertubix.md
   - Stackix: api/stackix.md
   - Supervisix: api/supervisix.md
   - Trainers: api/trainers.md

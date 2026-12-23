@@ -11,6 +11,7 @@ from autoencodix.losses.xmodal_loss import XModalLoss
 from autoencodix.losses.disentanglix_loss import DisentanglixLoss
 from autoencodix.losses.maskix_loss import MaskixLoss
 from autoencodix.losses.supervisix_loss import SupervisixLoss
+from autoencodix.losses.pertubix_loss import PertubixLoss
 
 __all__ = [
     "VanillixLoss",
@@ -19,4 +20,5 @@ __all__ = [
     "DisentanglixLoss",
     "MaskixLoss",
     "SupervisixLoss",
+    "PertubixLoss",
 ]

@@ -243,6 +243,37 @@ class GeneralTrainer(BaseTrainer):
         """Only active when override from SupervisixTrainer is used"""
         pass
 
+    def pertubix_forward_hook(
+        self,
+        model: torch.nn.Module,
+        x: torch.Tensor,
+        sample_ids: Any,
+        dataset_type: str,
+    ) -> ModelOutput:
+        """Run the model's forward pass; plain ``model(x)`` unless overridden.
+
+        Architectures whose forward pass needs per-sample conditioning that is
+        not part of the input tensor (``Pertubix``: the perturbation and
+        covariate level of each cell) override this to attach that conditioning
+        before calling the model.
+
+        Args:
+            model: The model to run.
+            x: The input batch.
+            sample_ids: Sample identifiers of the batch.
+            dataset_type: "train", "valid" or "test".
+
+        Returns:
+            The model output.
+        """
+        return model(x)
+
+    def pertubix_adv_hook(
+        self, model_output: ModelOutput, sample_ids: Any, epoch: int
+    ) -> None:
+        """Only active when override from PertubixTrainer is used"""
+        pass
+
     def _train_epoch(
         self, should_checkpoint: bool, epoch: int
     ) -> Tuple[float, Dict[str, float]]:
@@ -266,7 +297,9 @@ class GeneralTrainer(BaseTrainer):
             self._optimizer.zero_grad()
             X: torch.Tensor = self.maskix_hook(features)
             # _model(x) runs the model (autoencoder type)'s forward method
-            model_outputs = self._model(X)
+            model_outputs = self.pertubix_forward_hook(
+                self._model, X, sample_ids, "train"
+            )
             loss, batch_sub_losses = self._loss_fn(
                 model_output=model_outputs,
                 targets=features,
@@ -309,6 +342,8 @@ class GeneralTrainer(BaseTrainer):
 
             self._optimizer.step()
             self._ontix_hook()
+            # Only active when override from PertubixTrainer is used
+            self.pertubix_adv_hook(model_outputs, sample_ids, epoch)
 
             total_loss += loss.item()
             for k, v in batch_sub_losses.items():
@@ -362,7 +397,9 @@ class GeneralTrainer(BaseTrainer):
         with torch.no_grad():
             for indices, features, sample_ids in self._validloader:
                 X: torch.Tensor = self.maskix_hook(features)
-                model_outputs = self._model(X)
+                model_outputs = self.pertubix_forward_hook(
+                    self._model, X, sample_ids, "valid"
+                )
                 loss, batch_sub_losses = self._loss_fn(
                     model_output=model_outputs,
                     targets=features,
@@ -585,7 +622,9 @@ class GeneralTrainer(BaseTrainer):
         with self._fabric.autocast(), torch.inference_mode():
             processed_samples = 0
             for idx, data, sample_ids in inference_loader:
-                model_output = model(data)
+                model_output = self.pertubix_forward_hook(
+                    model, data, sample_ids, "test"
+                )
                 processed_samples += len(data)
                 print(
                     f"Processed {processed_samples} / {self.n_test} samples", end="\r"

@@ -8,6 +8,7 @@ from ._maskix_architecture import MaskixArchitectureVanilla
 from ._imgfast_architecture import ImageVAEFastArchitecture
 from ._volumevae_architecture import VolumeVAEArchitecture
 from ._volfast_architecture import VolumeVAEFastArchitecture
+from ._pertubix_architecture import PertubixArchitecture
 
 # test done
 __all__ = [
@@ -21,4 +22,5 @@ __all__ = [
     "ImageVAEFastArchitecture",
     "VolumeVAEArchitecture",
     "VolumeVAEFastArchitecture",
+    "PertubixArchitecture",
 ]

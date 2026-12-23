@@ -16,6 +16,7 @@ from .imagix import Imagix
 from .imagix3d import Imagix3D
 from .maskix import Maskix
 from .supervisix import Supervisix
+from .pertubix import Pertubix
 from .tuning import propose_initial_config
 
 __all__ = [
@@ -29,5 +30,6 @@ __all__ = [
     "Disentanglix",
     "Maskix",
     "Supervisix",
+    "Pertubix",
     "propose_initial_config",
 ]

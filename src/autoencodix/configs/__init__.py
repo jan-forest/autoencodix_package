@@ -8,6 +8,7 @@ from .xmodalix_config import XModalixConfig
 from .maskix_config import MaskixConfig
 from .supervisix_config import SupervisixConfig
 from .imagix3d_config import Imagix3DConfig
+from .pertubix_config import PertubixConfig
 
 __all__ = [
     "DataCase",
@@ -23,4 +24,5 @@ __all__ = [
     "MaskixConfig",
     "SupervisixConfig",
     "Imagix3DConfig",
+    "PertubixConfig",
 ]

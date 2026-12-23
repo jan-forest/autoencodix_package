@@ -1,0 +1,4 @@
+# Generated during the run; committed deliberately at the end, not incidentally.
+out/gpu/
+out/tokens.json
+out/jobs_summary.json

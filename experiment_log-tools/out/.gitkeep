@@ -1,0 +1,5 @@
+Generated during the run: environment.json, phases.jsonl, jobs.jsonl,
+notes.jsonl, gpu/*.csv, cost.json, tokens.json, jobs_summary.json, trials.csv,
+figures_data/*.csv, figures/*, SUMMARY.md, verify_report.md.
+
+The agent writes none of these. They are committed at the end of the run.

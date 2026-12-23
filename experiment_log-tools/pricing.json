@@ -1,0 +1,14 @@
+{
+  "_comment": [
+    "Rates for the cross-check only. Claude Code already writes its own costUSD",
+    "into the session transcript (cost-state.modelUsage[*].costUSD), and that is",
+    "what build_report.py reports as 'measured'. The table below is used to",
+    "RECOMPUTE cost from the token counts, so the figure can be rebuilt later",
+    "with different assumptions, and so a disagreement with the harness shows up.",
+    "Fill in the rates for the model you will run, in USD per million tokens.",
+    "Leave a model out and its recomputed cost is reported as unknown, not zero."
+  ],
+  "updated": "",
+  "source_of_rates": "",
+  "usd_per_mtok": {}
+}
